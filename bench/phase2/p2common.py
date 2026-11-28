@@ -22,7 +22,7 @@ import time
 import uuid
 from datetime import datetime, timezone
 
-HARNESS_VERSION = "phase2-harness-1.0"
+HARNESS_VERSION = "phase2-harness-1.0.1"  # 1.0.1: resume check is per model (see protocol, Deviations)
 
 
 def utc_now():
@@ -370,13 +370,14 @@ class Rows:
         self.f.write(json.dumps(row, ensure_ascii=False) + "\n")
         self.f.flush()
 
-    def done_ids(self):
+    def done_ids(self, model):
+        """Steps already completed for this model (steps of the other model never count)."""
         if not self.path.exists():
             return set()
         out = set()
         for ln in self.path.read_text(encoding="utf-8").splitlines():
             if ln.strip():
                 r = json.loads(ln)
-                if r.get("status") == "ok" or r.get("kind") in ("prime", "warmup"):
+                if r.get("model") == model and (r.get("status") == "ok" or r.get("kind") in ("prime", "warmup")):
                     out.add(r["step_id"])
         return out

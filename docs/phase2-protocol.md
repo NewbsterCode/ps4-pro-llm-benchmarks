@@ -181,4 +181,26 @@ Private host details are removed before publication: the SSH target, console use
 
 ## Deviations
 
-None so far.
+Everything that happened after the freeze (commit `b48f114`) and differs from the text above:
+
+1. **Harness defect: the per-model resume check, fixed as harness 1.0.1.**
+   - **What went wrong:** the harness decides which steps are already done by step ID, and it did not filter by model. When the Qwen2.5-1.5B TTFT run started (04:00:07 UTC), it found the 0.5B rows with the same step IDs, skipped every step, and exited without sending a request.
+   - **What it left behind:** its `environment`, `busy_check` and `clock_offset_end` events are kept in `events.jsonl`, and no measurement rows exist from it.
+   - **The fix:** `Rows.done_ids()` now takes the model. Nothing about timing, prompts, requests or scoring changed.
+   - **Who ran on which version:**
+     - The 0.5B TTFT and 0.5B extraction runs ran on 1.0.
+     - The 1.5B extraction and 1.5B TTFT runs ran on 1.0.1.
+     - The `harness` field in every row says which.
+2. **Order of runs.** Because of deviation 1, the run order was:
+   1. 0.5B TTFT;
+   2. 0.5B extraction;
+   3. 1.5B extraction;
+   4. 1.5B TTFT (04:05 UTC onward).
+
+   The protocol's order was both TTFT runs, then both extraction runs. Each run starts its own server, so no cache state carries across runs. The 1.5B TTFT run started 15 s after the 1.5B extraction server stopped (04:05:02 UTC).
+3. **Summaries added after the freeze, with no scoring rule changed.** `scripts/phase2_summarize.py` gained three things after the data was seen:
+   - the generated Markdown tables (`summary.md`);
+   - a descriptive split of the extraction cases into messages that request something and messages that request nothing (`split`);
+   - **exploratory** sign tests within that split (`post_hoc_by_split`).
+
+   The split was chosen *after* seeing the results. Treat its p-values as descriptive, not as a pre-registered test. The pre-registered comparison is the overall paired sign test.

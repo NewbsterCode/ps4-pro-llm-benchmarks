@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 440" width="680" height="440" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" role="img" aria-labelledby="t2 d2">
+<title id="t2">Time to first visible token by prompt length, model loaded, PS4 Pro CPU</title>
+<desc id="d2">Median request-to-first-visible-token time, n = 20 per point, whiskers show min to max. Qwen2.5-0.5B fresh prompt: 128 tokens 1.62 s, 512 tokens 7.37 s, 2048 tokens 34.1 s; Qwen2.5-0.5B cached prefix: 128 tokens 0.54 s, 512 tokens 0.62 s, 2048 tokens 0.92 s; Qwen2.5-1.5B fresh prompt: 128 tokens 3.40 s, 512 tokens 14.1 s, 2048 tokens 64.3 s; Qwen2.5-1.5B cached prefix: 128 tokens 1.06 s, 512 tokens 1.23 s, 2048 tokens 1.84 s.</desc>
+<rect width="680" height="440" fill="#ffffff"/>
+<text x="70.0" y="26.0" font-size="16" fill="#161e2d" text-anchor="start" font-weight="600">Time to first visible token, model already loaded</text>
+<text x="70.0" y="46.0" font-size="12" fill="#4f5a70" text-anchor="start" font-weight="400">Median of 20 requests per point (whiskers: min–max) · llama.cpp 9c003a9 · 8 threads · desktop → SSH tunnel</text>
+<line x1="70" x2="490" y1="376.0" y2="376.0" stroke="#d9dfec" stroke-width="1"/>
+<text x="62.0" y="380.0" font-size="12" fill="#4f5a70" text-anchor="end" font-weight="400">0.1</text>
+<line x1="70" x2="490" y1="348.8" y2="348.8" stroke="#d9dfec" stroke-width="1"/>
+<text x="62.0" y="352.8" font-size="12" fill="#4f5a70" text-anchor="end" font-weight="400">0.2</text>
+<line x1="70" x2="490" y1="312.9" y2="312.9" stroke="#d9dfec" stroke-width="1"/>
+<text x="62.0" y="316.9" font-size="12" fill="#4f5a70" text-anchor="end" font-weight="400">0.5</text>
+<line x1="70" x2="490" y1="285.7" y2="285.7" stroke="#d9dfec" stroke-width="1"/>
+<text x="62.0" y="289.7" font-size="12" fill="#4f5a70" text-anchor="end" font-weight="400">1</text>
+<line x1="70" x2="490" y1="258.5" y2="258.5" stroke="#d9dfec" stroke-width="1"/>
+<text x="62.0" y="262.5" font-size="12" fill="#4f5a70" text-anchor="end" font-weight="400">2</text>
+<line x1="70" x2="490" y1="222.6" y2="222.6" stroke="#d9dfec" stroke-width="1"/>
+<text x="62.0" y="226.6" font-size="12" fill="#4f5a70" text-anchor="end" font-weight="400">5</text>
+<line x1="70" x2="490" y1="195.5" y2="195.5" stroke="#d9dfec" stroke-width="1"/>
+<text x="62.0" y="199.5" font-size="12" fill="#4f5a70" text-anchor="end" font-weight="400">10</text>
+<line x1="70" x2="490" y1="168.3" y2="168.3" stroke="#d9dfec" stroke-width="1"/>
+<text x="62.0" y="172.3" font-size="12" fill="#4f5a70" text-anchor="end" font-weight="400">20</text>
+<line x1="70" x2="490" y1="132.4" y2="132.4" stroke="#d9dfec" stroke-width="1"/>
+<text x="62.0" y="136.4" font-size="12" fill="#4f5a70" text-anchor="end" font-weight="400">50</text>
+<line x1="70" x2="490" y1="105.2" y2="105.2" stroke="#d9dfec" stroke-width="1"/>
+<text x="62.0" y="109.2" font-size="12" fill="#4f5a70" text-anchor="end" font-weight="400">100</text>
+<line x1="70" x2="490" y1="78.0" y2="78.0" stroke="#d9dfec" stroke-width="1"/>
+<text x="62.0" y="82.0" font-size="12" fill="#4f5a70" text-anchor="end" font-weight="400">200</text>
+<text x="100.0" y="396.0" font-size="12" fill="#4f5a70" text-anchor="middle" font-weight="400">128</text>
+<text x="280.0" y="396.0" font-size="12" fill="#4f5a70" text-anchor="middle" font-weight="400">512</text>
+<text x="460.0" y="396.0" font-size="12" fill="#4f5a70" text-anchor="middle" font-weight="400">2,048</text>
+<text x="280.0" y="426.0" font-size="12" fill="#4f5a70" text-anchor="middle" font-weight="400">rendered prompt length, tokens (chat template included)</text>
+<text transform="translate(18 227.0) rotate(-90)" font-size="12" fill="#4f5a70" text-anchor="middle">seconds (log scale)</text>
+<polyline fill="none" stroke="#244db8" stroke-width="2" points="94.0,266.7 274.0,207.4 454.0,147.4"/>
+<line x1="94.0" x2="94.0" y1="267.5" y2="266.2" stroke="#244db8" stroke-width="1"/>
+<circle cx="94.0" cy="266.7" r="5" fill="#244db8" stroke="#ffffff" stroke-width="2"><title>Qwen2.5-0.5B, fresh prompt, 128 tokens: median 1.62 s, range 1.59 s–1.64 s, n=20</title></circle>
+<line x1="274.0" x2="274.0" y1="207.6" y2="207.3" stroke="#244db8" stroke-width="1"/>
+<circle cx="274.0" cy="207.4" r="5" fill="#244db8" stroke="#ffffff" stroke-width="2"><title>Qwen2.5-0.5B, fresh prompt, 512 tokens: median 7.37 s, range 7.33 s–7.39 s, n=20</title></circle>
+<line x1="454.0" x2="454.0" y1="147.5" y2="147.3" stroke="#244db8" stroke-width="1"/>
+<circle cx="454.0" cy="147.4" r="5" fill="#244db8" stroke="#ffffff" stroke-width="2"><title>Qwen2.5-0.5B, fresh prompt, 2048 tokens: median 34.1 s, range 34.0 s–34.2 s, n=20</title></circle>
+<polyline fill="none" stroke="#244db8" stroke-width="2" stroke-dasharray="6 4" points="97.0,310.2 277.0,304.7 457.0,288.9"/>
+<line x1="97.0" x2="97.0" y1="311.3" y2="309.2" stroke="#244db8" stroke-width="1"/>
+<rect x="92.0" y="305.2" width="10" height="10" fill="#ffffff" stroke="#244db8" stroke-width="2"><title>Qwen2.5-0.5B, cached prefix, 128 tokens: median 0.54 s, range 0.52 s–0.55 s, n=20</title></rect>
+<line x1="277.0" x2="277.0" y1="305.8" y2="303.2" stroke="#244db8" stroke-width="1"/>
+<rect x="272.0" y="299.7" width="10" height="10" fill="#ffffff" stroke="#244db8" stroke-width="2"><title>Qwen2.5-0.5B, cached prefix, 512 tokens: median 0.62 s, range 0.60 s–0.64 s, n=20</title></rect>
+<line x1="457.0" x2="457.0" y1="289.5" y2="287.1" stroke="#244db8" stroke-width="1"/>
+<rect x="452.0" y="283.9" width="10" height="10" fill="#ffffff" stroke="#244db8" stroke-width="2"><title>Qwen2.5-0.5B, cached prefix, 2048 tokens: median 0.92 s, range 0.91 s–0.97 s, n=20</title></rect>
+<polyline fill="none" stroke="#c2410c" stroke-width="2" points="106.0,237.8 286.0,182.1 466.0,122.5"/>
+<line x1="106.0" x2="106.0" y1="238.4" y2="237.4" stroke="#c2410c" stroke-width="1"/>
+<circle cx="106.0" cy="237.8" r="5" fill="#c2410c" stroke="#ffffff" stroke-width="2"><title>Qwen2.5-1.5B, fresh prompt, 128 tokens: median 3.40 s, range 3.34 s–3.43 s, n=20</title></circle>
+<line x1="286.0" x2="286.0" y1="182.3" y2="181.9" stroke="#c2410c" stroke-width="1"/>
+<circle cx="286.0" cy="182.1" r="5" fill="#c2410c" stroke="#ffffff" stroke-width="2"><title>Qwen2.5-1.5B, fresh prompt, 512 tokens: median 14.1 s, range 14.0 s–14.1 s, n=20</title></circle>
+<line x1="466.0" x2="466.0" y1="122.6" y2="122.1" stroke="#c2410c" stroke-width="1"/>
+<circle cx="466.0" cy="122.5" r="5" fill="#c2410c" stroke="#ffffff" stroke-width="2"><title>Qwen2.5-1.5B, fresh prompt, 2048 tokens: median 64.3 s, range 64.2 s–64.9 s, n=20</title></circle>
+<polyline fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="6 4" points="109.0,283.5 289.0,277.6 469.0,261.8"/>
+<line x1="109.0" x2="109.0" y1="284.3" y2="282.9" stroke="#c2410c" stroke-width="1"/>
+<rect x="104.0" y="278.5" width="10" height="10" fill="#ffffff" stroke="#c2410c" stroke-width="2"><title>Qwen2.5-1.5B, cached prefix, 128 tokens: median 1.06 s, range 1.04 s–1.07 s, n=20</title></rect>
+<line x1="289.0" x2="289.0" y1="278.6" y2="276.7" stroke="#c2410c" stroke-width="1"/>
+<rect x="284.0" y="272.6" width="10" height="10" fill="#ffffff" stroke="#c2410c" stroke-width="2"><title>Qwen2.5-1.5B, cached prefix, 512 tokens: median 1.23 s, range 1.20 s–1.26 s, n=20</title></rect>
+<line x1="469.0" x2="469.0" y1="262.5" y2="259.3" stroke="#c2410c" stroke-width="1"/>
+<rect x="464.0" y="256.8" width="10" height="10" fill="#ffffff" stroke="#c2410c" stroke-width="2"><title>Qwen2.5-1.5B, cached prefix, 2048 tokens: median 1.84 s, range 1.81 s–1.96 s, n=20</title></rect>
+<circle cx="504.0" cy="118.5" r="4" fill="#c2410c"/>
+<text x="514.0" y="122.5" font-size="12" fill="#161e2d" text-anchor="start" font-weight="400">Qwen2.5-1.5B</text>
+<text x="514.0" y="136.5" font-size="11" fill="#4f5a70" text-anchor="start" font-weight="400">fresh prompt (solid)</text>
+<circle cx="504.0" cy="150.5" r="4" fill="#244db8"/>
+<text x="514.0" y="154.5" font-size="12" fill="#161e2d" text-anchor="start" font-weight="400">Qwen2.5-0.5B</text>
+<text x="514.0" y="168.5" font-size="11" fill="#4f5a70" text-anchor="start" font-weight="400">fresh prompt (solid)</text>
+<rect x="500.0" y="253.8" width="8" height="8" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<text x="514.0" y="261.8" font-size="12" fill="#161e2d" text-anchor="start" font-weight="400">Qwen2.5-1.5B</text>
+<text x="514.0" y="275.8" font-size="11" fill="#4f5a70" text-anchor="start" font-weight="400">cached prefix (dashed)</text>
+<rect x="500.0" y="285.8" width="8" height="8" fill="#ffffff" stroke="#244db8" stroke-width="2"/>
+<text x="514.0" y="293.8" font-size="12" fill="#161e2d" text-anchor="start" font-weight="400">Qwen2.5-0.5B</text>
+<text x="514.0" y="307.8" font-size="11" fill="#4f5a70" text-anchor="start" font-weight="400">cached prefix (dashed)</text>
+</svg>

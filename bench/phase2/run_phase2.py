@@ -180,7 +180,7 @@ def cmd_ttft(a):
     s = Session(a, "ttft")
     prompts = load_jsonl(TTFT_FIXTURE)
     cold, loaded = ttft_plan(prompts)
-    done = s.rows.done_ids() - s.rerun
+    done = s.rows.done_ids(a.model) - s.rerun
     if s.rerun:
         cold = [x for x in cold if x["step_id"] in s.rerun]
         loaded_ids = {x["step_id"] for x in loaded if x["step_id"] in s.rerun}
@@ -254,7 +254,7 @@ def cmd_extraction(a, smoke=False):
     prompt = json.loads((EXTRACT_DIR / "prompt.json").read_text(encoding="utf-8"))
     cases = load_jsonl(EXTRACT_DIR / ("smoke.jsonl" if smoke else "cases.jsonl"))
     smokes = load_jsonl(EXTRACT_DIR / "smoke.jsonl")
-    done = s.rows.done_ids() - s.rerun
+    done = s.rows.done_ids(a.model) - s.rerun
     try:
         s.events.write(dict(event="environment", **environment(s, dict(
             subcommand="extraction", workload_manifest_sha256=sha256_file(EXTRACT_DIR / "MANIFEST.sha256")

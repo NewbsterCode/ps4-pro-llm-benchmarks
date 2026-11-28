@@ -2,6 +2,9 @@
 
 Local LLM inference on a **PS4 Pro running Linux, CPU only**, measured with llama.cpp. This repository covers what ran, how well it ran, how to reproduce the benchmark, and where the console falls short.
 
+- **Phase 1 ([v1.0.0](https://github.com/NewbsterCode/ps4-pro-llm-benchmarks/releases/tag/v1.0.0)):** thread scaling, sustained service and an application deadline.
+- **Phase 2 ([v1.1.0](https://github.com/NewbsterCode/ps4-pro-llm-benchmarks/releases/tag/v1.1.0)):** time to first token, and a public extraction benchmark. [Jump to Phase 2](#phase-2-time-to-first-token-and-is-the-bigger-model-worth-the-wait).
+
 | What ran | |
 |---|---|
 | Hardware | PS4 Pro CUH-7215B, system software 10.50 (both owner-recorded): 8× AMD Jaguar cores at 2.1 GHz (AVX and F16C, no AVX2 or FMA), 6.7 GiB RAM visible to Linux |
@@ -11,7 +14,7 @@ Local LLM inference on a **PS4 Pro running Linux, CPU only**, measured with llam
 
 ## How well it ran
 
-All numbers below were measured on the console on 2026-11-26. The [evidence map](docs/evidence-map.md) gives the source, sample size, timing boundary and cache state behind each one.
+Phase 1. All numbers in this section were measured on the console on 2026-11-26. The [evidence map](docs/evidence-map.md) gives the source, sample size, timing boundary and cache state behind each one.
 
 **Thread scaling** (Qwen2.5-0.5B Q4_K_M, `llama-bench`, 128-token prompt, 64 generated tokens):
 
@@ -71,6 +74,61 @@ Everything goes into `~/ps4-llm-repro`, so an existing llama.cpp install isn't t
 
 To check every headline number on this page against the published request-level data: `python3 scripts/verify_results.py`.
 
+## Phase 2: time to first token, and is the bigger model worth the wait?
+
+Measured on the console on 2026-11-28 under a [frozen protocol](docs/phase2-protocol.md). Same console, build, models and server settings as Phase 1. These are **Phase 2 measurements**, kept separate from the Phase 1 baseline and its validation run. Full tables, paired examples and raw data: [`results/phase2/`](results/phase2/README.md).
+
+**How long until the first visible token?** Medians in seconds. Loaded cells are n = 20 and cold cells n = 5. Prompt length counts the rendered chat prompt, template included.
+
+| model | prompt tokens | loaded, fresh prompt | loaded, cached prefix | cold process (launch → first token) |
+|---|---:|---:|---:|---:|
+| Qwen2.5-0.5B | 128 | 1.62 | 0.54 | 3.21 |
+| Qwen2.5-0.5B | 2,048 | 34.1 | 0.92 | 35.4 |
+| Qwen2.5-1.5B | 128 | 3.40 | 1.06 | 5.18 |
+| Qwen2.5-1.5B | 2,048 | 64.3 | 1.84 | 65.2 |
+
+![Time to first visible token by prompt length](figures/ttft-by-length.svg)
+
+- **Starting a new server process costs about 1.3 s (0.5B) or 1.6 s (1.5B)** before it is healthy, with the model file already in the OS page cache. After that the request pays the full prompt read. A cold *console boot* was not measured; it is Phase 3.
+- **Prompt length dominates when nothing is cached.** Going from 128 to 2,048 tokens made the wait 19–21× longer, and the 1.5B model took about 2× as long as the 0.5B at every length.
+- **A cached prefix removes almost all of it.** When 2,016 of 2,048 tokens were already cached, the first token came about 35× sooner than with a fresh prompt.
+
+![Cold-process wait](figures/cold-start.svg)
+
+**When does the 1.5B model's extra latency buy a better answer?** On [`inventory-extraction-v1`](workloads/inventory-extraction-v1/README.md), 60 public synthetic messages with a frozen answer key, unconstrained JSON:
+
+| model | exact records | messages that request something | messages that request nothing | invented values | median response |
+|---|---:|---:|---:|---:|---:|
+| Qwen2.5-0.5B | 35/60 | 26/49 | 9/11 | 13 | 1.08 s |
+| Qwen2.5-1.5B | 44/60 | 44/49 | 0/11 | 31 | 2.37 s |
+
+- **Better on real requests:** for about 1.3 s more per answer, the 1.5B model got corrections, missing quantities and item names right far more often.
+- **Worse on messages that ask for nothing:** it turned every one of those 11 messages into an action. "Don't order any more coffee filters" became a `cancel`.
+- **The overall difference is not statistically clear** (paired sign test p = 0.122). The split by message type was chosen after seeing the results.
+
+## Phase 2 quick start (an already-running PS4 Linux system)
+
+You need:
+- on the console: `llama-server` from llama.cpp `9c003a9` ([build](docs/hardware-software.md#llamacpp-build)) and the two GGUF files ([hashes](docs/hardware-software.md#models));
+- on the console: the standard `top`, `ss`, `fincore` (util-linux) and `sha256sum` tools;
+- on a desktop: Python 3.10 or later and OpenSSH, with key login to the console.
+
+```bash
+git clone https://github.com/NewbsterCode/ps4-pro-llm-benchmarks.git && cd ps4-pro-llm-benchmarks
+cp bench/phase2/console.example.json my-console.json      # set ssh_target, ssh_key and the console paths
+for m in qwen2.5-0.5b qwen2.5-1.5b; do
+  python3 bench/phase2/run_phase2.py ttft       --config my-console.json --model $m --out results/phase2/my-run
+  python3 bench/phase2/run_phase2.py extraction --config my-console.json --model $m --out results/phase2/my-run
+done
+python3 scripts/phase2_summarize.py results/phase2/my-run   # writes summary.json and summary.md
+```
+
+What to expect:
+- **Run time:** the TTFT runs take about 25 minutes (0.5B) and 50 minutes (1.5B); extraction takes a few minutes per model.
+- **Exclusive use:** the harness refuses to start while another process uses more than 5% CPU, and it checks the model hashes before measuring.
+- **Monitor logs:** to apply the contamination rule, copy `temps.log` and `busy.log` from the console's run folder into `results/phase2/my-run/monitor/` before summarizing.
+- **Just checking our numbers?** `python3 scripts/phase2_summarize.py results/phase2/2026-11-28-b48f114 --check` recomputes them from the published rows, with no console needed.
+
 ## More
 
 - [Hardware and software manifest](docs/hardware-software.md): console, kernel, compiler, build flags, model hashes
@@ -79,17 +137,21 @@ To check every headline number on this page against the published request-level 
 - [BotBrain case study](docs/botbrain-case-study.md): why a fast-enough response could still be the wrong one
 - [Limitations](docs/limitations.md)
 - [Prior work](docs/prior-work.md): PS4 Linux, and other LLM work on the PS4
-- [Roadmap](ROADMAP.md): Phase 2 (time to first token, a public structured-output benchmark), Phase 3 (boot, readiness, power), Phase 4 (Vulkan GPU offload)
+- [Phase 2 protocol](docs/phase2-protocol.md), [Phase 2 results](results/phase2/README.md), and the [extraction workload](workloads/inventory-extraction-v1/README.md)
+- [Roadmap](ROADMAP.md): Phase 2 (done in v1.1.0), Phase 3 (boot, readiness, power), Phase 4 (Vulkan GPU offload)
 - Project page: <https://newbstercode.com/ps4-pro-llm/>
 
 ## Repository layout
 
 ```
 bench/                    run-cpu-bench.sh (entry point), summarize.py
-scripts/                  verify_results.py, make_figures.py
-results/headline.json     every headline number, with its conditions and source
-results/historical/       2026-11-26 baseline measured on the console (text-free request-level data)
-results/validation/       later re-runs of bench/run-cpu-bench.sh, kept separate from the baseline
+bench/phase2/             Phase 2 harness: run_phase2.py (entry point), build_fixtures.py, p2common.py, textgen.py
+scripts/                  verify_results.py, make_figures.py, phase2_summarize.py, phase2_scoring.py
+workloads/                frozen Phase 2 inputs: ttft-prompts-v1/, inventory-extraction-v1/ (cases, answer key, prompt, schema)
+results/headline.json     every Phase 1 headline number, with its conditions and source
+results/historical/       Phase 1: 2026-11-26 baseline measured on the console (text-free request-level data)
+results/validation/       Phase 1: later re-runs of bench/run-cpu-bench.sh, kept separate from the baseline
+results/phase2/           Phase 2: 2026-11-28 measurements (request-level data, monitor logs, server logs, summaries)
 figures/                  SVG charts generated from results/ by scripts/make_figures.py
 docs/                     methodology, evidence map, case study, limitations, prior work
 ```
@@ -98,6 +160,7 @@ docs/                     methodology, evidence map, case study, limitations, pr
 
 The [MIT License](LICENSE) covers all original Newbster Code material in this repository:
 - the benchmark and analysis scripts (`bench/`, `scripts/`, `.github/`);
+- the Phase 2 workloads (`workloads/`): original synthetic text, cases and answer keys;
 - the documentation (`README.md`, `ROADMAP.md`, `docs/`);
 - the published benchmark data (`results/`) and the figures (`figures/`).
 

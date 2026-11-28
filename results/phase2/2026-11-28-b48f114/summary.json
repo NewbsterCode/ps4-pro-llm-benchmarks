@@ -1,0 +1,1740 @@
+{
+ "phase": "phase2",
+ "protocol": "docs/phase2-protocol.md v1.0",
+ "row_counts": {
+  "ttft_rows": 282,
+  "ttft_measured_selected": 270,
+  "ttft_warmup_rows": 6,
+  "ttft_prime_rows": 6,
+  "extraction_rows": 126,
+  "extraction_measured_selected": 120
+ },
+ "contamination": {
+  "busy_snapshots_non_owned": 0,
+  "excluded": [],
+  "single_snapshot_flagged": []
+ },
+ "ttft": [
+  {
+   "model": "qwen2.5-0.5b",
+   "condition": "cold_process",
+   "length_target": 128,
+   "n": 5,
+   "n_ok": 5,
+   "n_failed": 0,
+   "n_reruns_used": 0,
+   "request_to_first_visible_ms": {
+    "n": 5,
+    "median": 1886.7,
+    "min": 1876.1,
+    "max": 1951.7
+   },
+   "request_to_complete_ms": {
+    "n": 5,
+    "median": 4353.9,
+    "min": 4321.7,
+    "max": 4381.9
+   },
+   "server_prompt_ms": {
+    "n": 5,
+    "median": 1874.6,
+    "min": 1865.8,
+    "max": 1942.9
+   },
+   "server_prompt_n": {
+    "n": 5,
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "server_cache_n": {
+    "n": 5,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "server_predicted_n": {
+    "n": 5,
+    "median": 64,
+    "min": 64,
+    "max": 64
+   },
+   "early_stops": 0,
+   "token_count_deviation": {
+    "n": 5,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "first_visible_after_first_content": 0,
+   "launch_to_health_ms": {
+    "n": 5,
+    "median": 1318.6,
+    "min": 1275.5,
+    "max": 1356.9
+   },
+   "launch_to_first_visible_ms": {
+    "n": 5,
+    "median": 3205.3,
+    "min": 3156.6,
+    "max": 3250.1
+   },
+   "page_cache_resident_bytes_min": 491401216
+  },
+  {
+   "model": "qwen2.5-0.5b",
+   "condition": "cold_process",
+   "length_target": 512,
+   "n": 5,
+   "n_ok": 5,
+   "n_failed": 0,
+   "n_reruns_used": 0,
+   "request_to_first_visible_ms": {
+    "n": 5,
+    "median": 7627.7,
+    "min": 7602.5,
+    "max": 7636.8
+   },
+   "request_to_complete_ms": {
+    "n": 5,
+    "median": 10333.4,
+    "min": 10322.2,
+    "max": 10337.4
+   },
+   "server_prompt_ms": {
+    "n": 5,
+    "median": 7603.2,
+    "min": 7577.0,
+    "max": 7627.8
+   },
+   "server_prompt_n": {
+    "n": 5,
+    "median": 512,
+    "min": 512,
+    "max": 512
+   },
+   "server_cache_n": {
+    "n": 5,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "server_predicted_n": {
+    "n": 5,
+    "median": 64,
+    "min": 64,
+    "max": 64
+   },
+   "early_stops": 0,
+   "token_count_deviation": {
+    "n": 5,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "first_visible_after_first_content": 0,
+   "launch_to_health_ms": {
+    "n": 5,
+    "median": 1315.3,
+    "min": 1262.9,
+    "max": 1338.1
+   },
+   "launch_to_first_visible_ms": {
+    "n": 5,
+    "median": 8952.2,
+    "min": 8865.5,
+    "max": 8968.1
+   },
+   "page_cache_resident_bytes_min": 491401216
+  },
+  {
+   "model": "qwen2.5-0.5b",
+   "condition": "cold_process",
+   "length_target": 2048,
+   "n": 5,
+   "n_ok": 5,
+   "n_failed": 0,
+   "n_reruns_used": 0,
+   "request_to_first_visible_ms": {
+    "n": 5,
+    "median": 34090.1,
+    "min": 34054.4,
+    "max": 36318.0
+   },
+   "request_to_complete_ms": {
+    "n": 5,
+    "median": 37442.5,
+    "min": 37423.4,
+    "max": 39672.6
+   },
+   "server_prompt_ms": {
+    "n": 5,
+    "median": 34061.1,
+    "min": 34035.8,
+    "max": 36297.9
+   },
+   "server_prompt_n": {
+    "n": 5,
+    "median": 2048,
+    "min": 2048,
+    "max": 2048
+   },
+   "server_cache_n": {
+    "n": 5,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "server_predicted_n": {
+    "n": 5,
+    "median": 64,
+    "min": 64,
+    "max": 64
+   },
+   "early_stops": 0,
+   "token_count_deviation": {
+    "n": 5,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "first_visible_after_first_content": 0,
+   "launch_to_health_ms": {
+    "n": 5,
+    "median": 1288.4,
+    "min": 1260.7,
+    "max": 1312.9
+   },
+   "launch_to_first_visible_ms": {
+    "n": 5,
+    "median": 35396.1,
+    "min": 35315.1,
+    "max": 37585.9
+   },
+   "page_cache_resident_bytes_min": 491401216
+  },
+  {
+   "model": "qwen2.5-0.5b",
+   "condition": "loaded_fresh",
+   "length_target": 128,
+   "n": 20,
+   "n_ok": 20,
+   "n_failed": 0,
+   "n_reruns_used": 0,
+   "request_to_first_visible_ms": {
+    "n": 20,
+    "median": 1624.2,
+    "min": 1592.4,
+    "max": 1643.8
+   },
+   "request_to_complete_ms": {
+    "n": 20,
+    "median": 4062.3,
+    "min": 3243.7,
+    "max": 4139.7
+   },
+   "server_prompt_ms": {
+    "n": 20,
+    "median": 1590.2,
+    "min": 1577.7,
+    "max": 1604.3
+   },
+   "server_prompt_n": {
+    "n": 20,
+    "median": 104.0,
+    "min": 104,
+    "max": 104
+   },
+   "server_cache_n": {
+    "n": 20,
+    "median": 24.0,
+    "min": 24,
+    "max": 24
+   },
+   "server_predicted_n": {
+    "n": 20,
+    "median": 64.0,
+    "min": 43,
+    "max": 64
+   },
+   "early_stops": 4,
+   "token_count_deviation": {
+    "n": 20,
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   "first_visible_after_first_content": 0
+  },
+  {
+   "model": "qwen2.5-0.5b",
+   "condition": "loaded_fresh",
+   "length_target": 512,
+   "n": 20,
+   "n_ok": 20,
+   "n_failed": 0,
+   "n_reruns_used": 0,
+   "request_to_first_visible_ms": {
+    "n": 20,
+    "median": 7366.9,
+    "min": 7333.9,
+    "max": 7393.5
+   },
+   "request_to_complete_ms": {
+    "n": 20,
+    "median": 10072.2,
+    "min": 10043.8,
+    "max": 10092.9
+   },
+   "server_prompt_ms": {
+    "n": 20,
+    "median": 7339.3,
+    "min": 7313.5,
+    "max": 7374.9
+   },
+   "server_prompt_n": {
+    "n": 20,
+    "median": 488.0,
+    "min": 488,
+    "max": 488
+   },
+   "server_cache_n": {
+    "n": 20,
+    "median": 24.0,
+    "min": 24,
+    "max": 24
+   },
+   "server_predicted_n": {
+    "n": 20,
+    "median": 64.0,
+    "min": 64,
+    "max": 64
+   },
+   "early_stops": 0,
+   "token_count_deviation": {
+    "n": 20,
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   "first_visible_after_first_content": 0
+  },
+  {
+   "model": "qwen2.5-0.5b",
+   "condition": "loaded_fresh",
+   "length_target": 2048,
+   "n": 20,
+   "n_ok": 20,
+   "n_failed": 0,
+   "n_reruns_used": 0,
+   "request_to_first_visible_ms": {
+    "n": 20,
+    "median": 34103.6,
+    "min": 34004.0,
+    "max": 34152.6
+   },
+   "request_to_complete_ms": {
+    "n": 20,
+    "median": 37440.8,
+    "min": 37356.0,
+    "max": 37508.1
+   },
+   "server_prompt_ms": {
+    "n": 20,
+    "median": 34081.0,
+    "min": 33984.6,
+    "max": 34116.6
+   },
+   "server_prompt_n": {
+    "n": 20,
+    "median": 2024.0,
+    "min": 2023,
+    "max": 2024
+   },
+   "server_cache_n": {
+    "n": 20,
+    "median": 24.0,
+    "min": 24,
+    "max": 25
+   },
+   "server_predicted_n": {
+    "n": 20,
+    "median": 64.0,
+    "min": 64,
+    "max": 64
+   },
+   "early_stops": 0,
+   "token_count_deviation": {
+    "n": 20,
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   "first_visible_after_first_content": 0
+  },
+  {
+   "model": "qwen2.5-0.5b",
+   "condition": "loaded_cached_prefix",
+   "length_target": 128,
+   "n": 20,
+   "n_ok": 20,
+   "n_failed": 0,
+   "n_reruns_used": 0,
+   "request_to_first_visible_ms": {
+    "n": 20,
+    "median": 535.5,
+    "min": 520.9,
+    "max": 549.0
+   },
+   "request_to_complete_ms": {
+    "n": 20,
+    "median": 1471.1,
+    "min": 1376.1,
+    "max": 1765.5
+   },
+   "server_prompt_ms": {
+    "n": 20,
+    "median": 517.3,
+    "min": 513.8,
+    "max": 525.9
+   },
+   "server_prompt_n": {
+    "n": 20,
+    "median": 32.0,
+    "min": 32,
+    "max": 32
+   },
+   "server_cache_n": {
+    "n": 20,
+    "median": 96.0,
+    "min": 96,
+    "max": 96
+   },
+   "server_predicted_n": {
+    "n": 20,
+    "median": 25.0,
+    "min": 23,
+    "max": 33
+   },
+   "early_stops": 20,
+   "token_count_deviation": {
+    "n": 20,
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   "first_visible_after_first_content": 0,
+   "prefix_tokens": [
+    96
+   ],
+   "suffix_tokens": [
+    32
+   ],
+   "cache_hit_full_prefix": 20
+  },
+  {
+   "model": "qwen2.5-0.5b",
+   "condition": "loaded_cached_prefix",
+   "length_target": 512,
+   "n": 20,
+   "n_ok": 20,
+   "n_failed": 0,
+   "n_reruns_used": 0,
+   "request_to_first_visible_ms": {
+    "n": 20,
+    "median": 616.2,
+    "min": 599.7,
+    "max": 640.6
+   },
+   "request_to_complete_ms": {
+    "n": 20,
+    "median": 1723.1,
+    "min": 1590.6,
+    "max": 3324.1
+   },
+   "server_prompt_ms": {
+    "n": 20,
+    "median": 594.3,
+    "min": 588.5,
+    "max": 616.3
+   },
+   "server_prompt_n": {
+    "n": 20,
+    "median": 32.0,
+    "min": 32,
+    "max": 32
+   },
+   "server_cache_n": {
+    "n": 20,
+    "median": 480.0,
+    "min": 480,
+    "max": 480
+   },
+   "server_predicted_n": {
+    "n": 20,
+    "median": 26.5,
+    "min": 23,
+    "max": 64
+   },
+   "early_stops": 19,
+   "token_count_deviation": {
+    "n": 20,
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   "first_visible_after_first_content": 0,
+   "prefix_tokens": [
+    480
+   ],
+   "suffix_tokens": [
+    32
+   ],
+   "cache_hit_full_prefix": 20
+  },
+  {
+   "model": "qwen2.5-0.5b",
+   "condition": "loaded_cached_prefix",
+   "length_target": 2048,
+   "n": 20,
+   "n_ok": 20,
+   "n_failed": 0,
+   "n_reruns_used": 0,
+   "request_to_first_visible_ms": {
+    "n": 20,
+    "median": 923.0,
+    "min": 908.1,
+    "max": 965.3
+   },
+   "request_to_complete_ms": {
+    "n": 20,
+    "median": 2195.8,
+    "min": 1193.3,
+    "max": 2566.9
+   },
+   "server_prompt_ms": {
+    "n": 20,
+    "median": 898.9,
+    "min": 890.4,
+    "max": 930.3
+   },
+   "server_prompt_n": {
+    "n": 20,
+    "median": 32.0,
+    "min": 32,
+    "max": 32
+   },
+   "server_cache_n": {
+    "n": 20,
+    "median": 2016.0,
+    "min": 2016,
+    "max": 2016
+   },
+   "server_predicted_n": {
+    "n": 20,
+    "median": 25.0,
+    "min": 6,
+    "max": 32
+   },
+   "early_stops": 20,
+   "token_count_deviation": {
+    "n": 20,
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   "first_visible_after_first_content": 0,
+   "prefix_tokens": [
+    2016
+   ],
+   "suffix_tokens": [
+    32
+   ],
+   "cache_hit_full_prefix": 20
+  },
+  {
+   "model": "qwen2.5-1.5b",
+   "condition": "cold_process",
+   "length_target": 128,
+   "n": 5,
+   "n_ok": 5,
+   "n_failed": 0,
+   "n_reruns_used": 0,
+   "request_to_first_visible_ms": {
+    "n": 5,
+    "median": 3637.3,
+    "min": 3624.6,
+    "max": 3652.1
+   },
+   "request_to_complete_ms": {
+    "n": 5,
+    "median": 8563.0,
+    "min": 8537.4,
+    "max": 8596.7
+   },
+   "server_prompt_ms": {
+    "n": 5,
+    "median": 3622.4,
+    "min": 3616.8,
+    "max": 3640.3
+   },
+   "server_prompt_n": {
+    "n": 5,
+    "median": 128,
+    "min": 128,
+    "max": 128
+   },
+   "server_cache_n": {
+    "n": 5,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "server_predicted_n": {
+    "n": 5,
+    "median": 64,
+    "min": 64,
+    "max": 64
+   },
+   "early_stops": 0,
+   "token_count_deviation": {
+    "n": 5,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "first_visible_after_first_content": 0,
+   "launch_to_health_ms": {
+    "n": 5,
+    "median": 1534.2,
+    "min": 1525.3,
+    "max": 1579.9
+   },
+   "launch_to_first_visible_ms": {
+    "n": 5,
+    "median": 5178.1,
+    "min": 5154.5,
+    "max": 5217.2
+   },
+   "page_cache_resident_bytes_min": 1117323264
+  },
+  {
+   "model": "qwen2.5-1.5b",
+   "condition": "cold_process",
+   "length_target": 512,
+   "n": 5,
+   "n_ok": 5,
+   "n_failed": 0,
+   "n_reruns_used": 0,
+   "request_to_first_visible_ms": {
+    "n": 5,
+    "median": 13952.0,
+    "min": 13923.0,
+    "max": 13969.7
+   },
+   "request_to_complete_ms": {
+    "n": 5,
+    "median": 18261.7,
+    "min": 16736.5,
+    "max": 19368.7
+   },
+   "server_prompt_ms": {
+    "n": 5,
+    "median": 13927.7,
+    "min": 13908.3,
+    "max": 13958.7
+   },
+   "server_prompt_n": {
+    "n": 5,
+    "median": 512,
+    "min": 512,
+    "max": 512
+   },
+   "server_cache_n": {
+    "n": 5,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "server_predicted_n": {
+    "n": 5,
+    "median": 51,
+    "min": 33,
+    "max": 64
+   },
+   "early_stops": 3,
+   "token_count_deviation": {
+    "n": 5,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "first_visible_after_first_content": 0,
+   "launch_to_health_ms": {
+    "n": 5,
+    "median": 1580.3,
+    "min": 1529.4,
+    "max": 1596.5
+   },
+   "launch_to_first_visible_ms": {
+    "n": 5,
+    "median": 15509.0,
+    "min": 15474.8,
+    "max": 15566.2
+   },
+   "page_cache_resident_bytes_min": 1117323264
+  },
+  {
+   "model": "qwen2.5-1.5b",
+   "condition": "cold_process",
+   "length_target": 2048,
+   "n": 5,
+   "n_ok": 5,
+   "n_failed": 0,
+   "n_reruns_used": 0,
+   "request_to_first_visible_ms": {
+    "n": 5,
+    "median": 63572.4,
+    "min": 63417.9,
+    "max": 63751.8
+   },
+   "request_to_complete_ms": {
+    "n": 5,
+    "median": 69689.0,
+    "min": 68247.8,
+    "max": 70566.1
+   },
+   "server_prompt_ms": {
+    "n": 5,
+    "median": 63540.5,
+    "min": 63399.1,
+    "max": 63716.4
+   },
+   "server_prompt_n": {
+    "n": 5,
+    "median": 2048,
+    "min": 2048,
+    "max": 2048
+   },
+   "server_cache_n": {
+    "n": 5,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "server_predicted_n": {
+    "n": 5,
+    "median": 56,
+    "min": 41,
+    "max": 64
+   },
+   "early_stops": 3,
+   "token_count_deviation": {
+    "n": 5,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "first_visible_after_first_content": 0,
+   "launch_to_health_ms": {
+    "n": 5,
+    "median": 1561.1,
+    "min": 1547.1,
+    "max": 1586.9
+   },
+   "launch_to_first_visible_ms": {
+    "n": 5,
+    "median": 65159.4,
+    "min": 64981.4,
+    "max": 65311.4
+   },
+   "page_cache_resident_bytes_min": 1117323264
+  },
+  {
+   "model": "qwen2.5-1.5b",
+   "condition": "loaded_fresh",
+   "length_target": 128,
+   "n": 20,
+   "n_ok": 20,
+   "n_failed": 0,
+   "n_reruns_used": 0,
+   "request_to_first_visible_ms": {
+    "n": 20,
+    "median": 3399.6,
+    "min": 3341.5,
+    "max": 3429.2
+   },
+   "request_to_complete_ms": {
+    "n": 20,
+    "median": 8281.7,
+    "min": 5431.3,
+    "max": 8331.1
+   },
+   "server_prompt_ms": {
+    "n": 20,
+    "median": 3342.9,
+    "min": 3330.3,
+    "max": 3361.3
+   },
+   "server_prompt_n": {
+    "n": 20,
+    "median": 104.0,
+    "min": 104,
+    "max": 104
+   },
+   "server_cache_n": {
+    "n": 20,
+    "median": 24.0,
+    "min": 24,
+    "max": 24
+   },
+   "server_predicted_n": {
+    "n": 20,
+    "median": 64.0,
+    "min": 28,
+    "max": 64
+   },
+   "early_stops": 2,
+   "token_count_deviation": {
+    "n": 20,
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   "first_visible_after_first_content": 0
+  },
+  {
+   "model": "qwen2.5-1.5b",
+   "condition": "loaded_fresh",
+   "length_target": 512,
+   "n": 20,
+   "n_ok": 20,
+   "n_failed": 0,
+   "n_reruns_used": 0,
+   "request_to_first_visible_ms": {
+    "n": 20,
+    "median": 14069.0,
+    "min": 13995.4,
+    "max": 14129.5
+   },
+   "request_to_complete_ms": {
+    "n": 20,
+    "median": 18866.8,
+    "min": 16385.1,
+    "max": 19579.9
+   },
+   "server_prompt_ms": {
+    "n": 20,
+    "median": 14016.8,
+    "min": 13979.0,
+    "max": 14064.2
+   },
+   "server_prompt_n": {
+    "n": 20,
+    "median": 488.0,
+    "min": 488,
+    "max": 488
+   },
+   "server_cache_n": {
+    "n": 20,
+    "median": 24.0,
+    "min": 24,
+    "max": 24
+   },
+   "server_predicted_n": {
+    "n": 20,
+    "median": 56.5,
+    "min": 27,
+    "max": 64
+   },
+   "early_stops": 14,
+   "token_count_deviation": {
+    "n": 20,
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   "first_visible_after_first_content": 0
+  },
+  {
+   "model": "qwen2.5-1.5b",
+   "condition": "loaded_fresh",
+   "length_target": 2048,
+   "n": 20,
+   "n_ok": 20,
+   "n_failed": 0,
+   "n_reruns_used": 0,
+   "request_to_first_visible_ms": {
+    "n": 20,
+    "median": 64263.7,
+    "min": 64170.6,
+    "max": 64860.8
+   },
+   "request_to_complete_ms": {
+    "n": 20,
+    "median": 70497.6,
+    "min": 68149.3,
+    "max": 71667.3
+   },
+   "server_prompt_ms": {
+    "n": 20,
+    "median": 64227.7,
+    "min": 64141.7,
+    "max": 64816.8
+   },
+   "server_prompt_n": {
+    "n": 20,
+    "median": 2024.0,
+    "min": 2023,
+    "max": 2024
+   },
+   "server_cache_n": {
+    "n": 20,
+    "median": 24.0,
+    "min": 24,
+    "max": 25
+   },
+   "server_predicted_n": {
+    "n": 20,
+    "median": 57.5,
+    "min": 37,
+    "max": 64
+   },
+   "early_stops": 12,
+   "token_count_deviation": {
+    "n": 20,
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   "first_visible_after_first_content": 0
+  },
+  {
+   "model": "qwen2.5-1.5b",
+   "condition": "loaded_cached_prefix",
+   "length_target": 128,
+   "n": 20,
+   "n_ok": 20,
+   "n_failed": 0,
+   "n_reruns_used": 0,
+   "request_to_first_visible_ms": {
+    "n": 20,
+    "median": 1058.4,
+    "min": 1037.7,
+    "max": 1074.0
+   },
+   "request_to_complete_ms": {
+    "n": 20,
+    "median": 3293.3,
+    "min": 2582.1,
+    "max": 5915.2
+   },
+   "server_prompt_ms": {
+    "n": 20,
+    "median": 1032.7,
+    "min": 1027.4,
+    "max": 1066.8
+   },
+   "server_prompt_n": {
+    "n": 20,
+    "median": 32.0,
+    "min": 32,
+    "max": 32
+   },
+   "server_cache_n": {
+    "n": 20,
+    "median": 96.0,
+    "min": 96,
+    "max": 96
+   },
+   "server_predicted_n": {
+    "n": 20,
+    "median": 30.0,
+    "min": 21,
+    "max": 64
+   },
+   "early_stops": 17,
+   "token_count_deviation": {
+    "n": 20,
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   "first_visible_after_first_content": 0,
+   "prefix_tokens": [
+    96
+   ],
+   "suffix_tokens": [
+    32
+   ],
+   "cache_hit_full_prefix": 20
+  },
+  {
+   "model": "qwen2.5-1.5b",
+   "condition": "loaded_cached_prefix",
+   "length_target": 512,
+   "n": 20,
+   "n_ok": 20,
+   "n_failed": 0,
+   "n_reruns_used": 0,
+   "request_to_first_visible_ms": {
+    "n": 20,
+    "median": 1229.1,
+    "min": 1198.1,
+    "max": 1259.6
+   },
+   "request_to_complete_ms": {
+    "n": 20,
+    "median": 3843.0,
+    "min": 3614.8,
+    "max": 5064.6
+   },
+   "server_prompt_ms": {
+    "n": 20,
+    "median": 1215.0,
+    "min": 1179.3,
+    "max": 1234.4
+   },
+   "server_prompt_n": {
+    "n": 20,
+    "median": 32.0,
+    "min": 32,
+    "max": 32
+   },
+   "server_cache_n": {
+    "n": 20,
+    "median": 480.0,
+    "min": 480,
+    "max": 480
+   },
+   "server_predicted_n": {
+    "n": 20,
+    "median": 31.0,
+    "min": 29,
+    "max": 45
+   },
+   "early_stops": 20,
+   "token_count_deviation": {
+    "n": 20,
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   "first_visible_after_first_content": 0,
+   "prefix_tokens": [
+    480
+   ],
+   "suffix_tokens": [
+    32
+   ],
+   "cache_hit_full_prefix": 20
+  },
+  {
+   "model": "qwen2.5-1.5b",
+   "condition": "loaded_cached_prefix",
+   "length_target": 2048,
+   "n": 20,
+   "n_ok": 20,
+   "n_failed": 0,
+   "n_reruns_used": 0,
+   "request_to_first_visible_ms": {
+    "n": 20,
+    "median": 1841.8,
+    "min": 1806.9,
+    "max": 1961.0
+   },
+   "request_to_complete_ms": {
+    "n": 20,
+    "median": 5136.3,
+    "min": 4466.0,
+    "max": 6741.6
+   },
+   "server_prompt_ms": {
+    "n": 20,
+    "median": 1806.9,
+    "min": 1787.5,
+    "max": 1922.8
+   },
+   "server_prompt_n": {
+    "n": 20,
+    "median": 32.0,
+    "min": 32,
+    "max": 32
+   },
+   "server_cache_n": {
+    "n": 20,
+    "median": 2016.0,
+    "min": 2016,
+    "max": 2016
+   },
+   "server_predicted_n": {
+    "n": 20,
+    "median": 31.0,
+    "min": 26,
+    "max": 47
+   },
+   "early_stops": 20,
+   "token_count_deviation": {
+    "n": 20,
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   "first_visible_after_first_content": 0,
+   "prefix_tokens": [
+    2016
+   ],
+   "suffix_tokens": [
+    32
+   ],
+   "cache_hit_full_prefix": 20
+  }
+ ],
+ "extraction": {
+  "qwen2.5-0.5b": {
+   "n": 60,
+   "failed_requests": 0,
+   "truncated": 0,
+   "valid_json": 60,
+   "schema_valid": 57,
+   "exact": 35,
+   "item_correct": 44,
+   "quantity_correct": 47,
+   "action_correct": 49,
+   "invented_fields": 13,
+   "invented_records": 8,
+   "ungrounded_fields": 6,
+   "request_to_complete_ms": {
+    "n": 60,
+    "median": 1081.4,
+    "min": 468.4,
+    "max": 1845.2
+   },
+   "request_to_first_visible_ms": {
+    "n": 60,
+    "median": 321.9,
+    "min": 200.0,
+    "max": 507.9
+   },
+   "server_predicted_n": {
+    "n": 60,
+    "median": 20.0,
+    "min": 7,
+    "max": 34
+   },
+   "server_cache_n": {
+    "n": 60,
+    "median": 445.0,
+    "min": 445,
+    "max": 446
+   },
+   "server_prompt_n": {
+    "n": 60,
+    "median": 15.0,
+    "min": 8,
+    "max": 26
+   },
+   "by_tag": {
+    "basic": {
+     "n": 9,
+     "exact": 9
+    },
+    "correction": {
+     "n": 7,
+     "exact": 2
+    },
+    "incidental_number": {
+     "n": 17,
+     "exact": 9
+    },
+    "missing_item": {
+     "n": 5,
+     "exact": 0
+    },
+    "missing_quantity": {
+     "n": 18,
+     "exact": 5
+    },
+    "negation": {
+     "n": 9,
+     "exact": 7
+    },
+    "no_action": {
+     "n": 5,
+     "exact": 3
+    },
+    "number_word": {
+     "n": 4,
+     "exact": 3
+    },
+    "quantity_after_item": {
+     "n": 2,
+     "exact": 1
+    },
+    "stated_need": {
+     "n": 3,
+     "exact": 1
+    }
+   },
+   "split": {
+    "request_cases": 49,
+    "request_exact": 26,
+    "no_request_cases": 11,
+    "no_request_exact": 9,
+    "no_request_given_an_action": 1
+   }
+  },
+  "qwen2.5-1.5b": {
+   "n": 60,
+   "failed_requests": 0,
+   "truncated": 0,
+   "valid_json": 60,
+   "schema_valid": 60,
+   "exact": 44,
+   "item_correct": 46,
+   "quantity_correct": 54,
+   "action_correct": 49,
+   "invented_fields": 31,
+   "invented_records": 16,
+   "ungrounded_fields": 2,
+   "request_to_complete_ms": {
+    "n": 60,
+    "median": 2373.6,
+    "min": 1949.7,
+    "max": 3061.7
+   },
+   "request_to_first_visible_ms": {
+    "n": 60,
+    "median": 690.7,
+    "min": 615.7,
+    "max": 1150.4
+   },
+   "server_predicted_n": {
+    "n": 60,
+    "median": 20.0,
+    "min": 17,
+    "max": 23
+   },
+   "server_cache_n": {
+    "n": 60,
+    "median": 445.0,
+    "min": 445,
+    "max": 446
+   },
+   "server_prompt_n": {
+    "n": 60,
+    "median": 15.0,
+    "min": 8,
+    "max": 26
+   },
+   "by_tag": {
+    "basic": {
+     "n": 9,
+     "exact": 9
+    },
+    "correction": {
+     "n": 7,
+     "exact": 6
+    },
+    "incidental_number": {
+     "n": 17,
+     "exact": 12
+    },
+    "missing_item": {
+     "n": 5,
+     "exact": 2
+    },
+    "missing_quantity": {
+     "n": 18,
+     "exact": 15
+    },
+    "negation": {
+     "n": 9,
+     "exact": 3
+    },
+    "no_action": {
+     "n": 5,
+     "exact": 0
+    },
+    "number_word": {
+     "n": 4,
+     "exact": 4
+    },
+    "quantity_after_item": {
+     "n": 2,
+     "exact": 2
+    },
+    "stated_need": {
+     "n": 3,
+     "exact": 2
+    }
+   },
+   "split": {
+    "request_cases": 49,
+    "request_exact": 44,
+    "no_request_cases": 11,
+    "no_request_exact": 0,
+    "no_request_given_an_action": 11
+   }
+  }
+ },
+ "extraction_paired": {
+  "both_exact": 26,
+  "neither_exact": 7,
+  "only_0.5b_exact": 9,
+  "only_1.5b_exact": 18,
+  "sign_test_p_two_sided": 0.122,
+  "post_hoc_by_split": {
+   "request": {
+    "only_0.5b_exact": 0,
+    "only_1.5b_exact": 18,
+    "sign_test_p_two_sided": 7.63e-06
+   },
+   "no_request": {
+    "only_0.5b_exact": 9,
+    "only_1.5b_exact": 0,
+    "sign_test_p_two_sided": 0.00391
+   }
+  },
+  "differing_cases": [
+   {
+    "id": "x007",
+    "message": "The pallet jack arrived yesterday.",
+    "tags": [
+     "no_action"
+    ],
+    "expected": {
+     "item": null,
+     "quantity": null,
+     "action": null
+    },
+    "qwen2.5-0.5b": "{\"item\": null, \"quantity\": null, \"action\": null}",
+    "qwen2.5-1.5b": "{\"item\": \"pallet jack\", \"quantity\": null, \"action\": \"check\"}",
+    "exact_by": "qwen2.5-0.5b"
+   },
+   {
+    "id": "x008",
+    "message": "Don't order any more coffee filters.",
+    "tags": [
+     "negation"
+    ],
+    "expected": {
+     "item": null,
+     "quantity": null,
+     "action": null
+    },
+    "qwen2.5-0.5b": "{\"item\": null, \"quantity\": null, \"action\": null}",
+    "qwen2.5-1.5b": "{\"item\": \"coffee filters\", \"quantity\": null, \"action\": \"cancel\"}",
+    "exact_by": "qwen2.5-0.5b"
+   },
+   {
+    "id": "x014",
+    "message": "We still have 30 trash bags, so no need to reorder.",
+    "tags": [
+     "negation",
+     "incidental_number"
+    ],
+    "expected": {
+     "item": null,
+     "quantity": null,
+     "action": null
+    },
+    "qwen2.5-0.5b": "{\"item\": null, \"quantity\": null, \"action\": null}",
+    "qwen2.5-1.5b": "{\"item\": \"trash bags\", \"quantity\": 30, \"action\": \"check\"}",
+    "exact_by": "qwen2.5-0.5b"
+   },
+   {
+    "id": "x020",
+    "message": "Don't cancel the paper towel order.",
+    "tags": [
+     "negation"
+    ],
+    "expected": {
+     "item": null,
+     "quantity": null,
+     "action": null
+    },
+    "qwen2.5-0.5b": "{\"item\": null, \"quantity\": null, \"action\": null}",
+    "qwen2.5-1.5b": "{\"item\": \"paper towels\", \"quantity\": null, \"action\": \"order\"}",
+    "exact_by": "qwen2.5-0.5b"
+   },
+   {
+    "id": "x033",
+    "message": "No need to check on the ladders.",
+    "tags": [
+     "negation"
+    ],
+    "expected": {
+     "item": null,
+     "quantity": null,
+     "action": null
+    },
+    "qwen2.5-0.5b": "{\"item\": null, \"quantity\": null, \"action\": null}",
+    "qwen2.5-1.5b": "{\"item\": \"ladders\", \"quantity\": null, \"action\": \"cancel\"}",
+    "exact_by": "qwen2.5-0.5b"
+   },
+   {
+    "id": "x037",
+    "message": "Thanks, the gloves came in fine.",
+    "tags": [
+     "no_action"
+    ],
+    "expected": {
+     "item": null,
+     "quantity": null,
+     "action": null
+    },
+    "qwen2.5-0.5b": "{\"item\": null, \"quantity\": null, \"action\": null}",
+    "qwen2.5-1.5b": "{\"item\": \"gloves\", \"quantity\": null, \"action\": \"check\"}",
+    "exact_by": "qwen2.5-0.5b"
+   },
+   {
+    "id": "x041",
+    "message": "It's 3 pm and we're out of coffee.",
+    "tags": [
+     "no_action",
+     "incidental_number"
+    ],
+    "expected": {
+     "item": null,
+     "quantity": null,
+     "action": null
+    },
+    "qwen2.5-0.5b": "{\"item\": null, \"quantity\": null, \"action\": null}",
+    "qwen2.5-1.5b": "{\"item\": \"coffee\", \"quantity\": null, \"action\": \"cancel\"}",
+    "exact_by": "qwen2.5-0.5b"
+   },
+   {
+    "id": "x049",
+    "message": "I don't think we should cancel the chairs.",
+    "tags": [
+     "negation"
+    ],
+    "expected": {
+     "item": null,
+     "quantity": null,
+     "action": null
+    },
+    "qwen2.5-0.5b": "{\"item\": null, \"quantity\": null, \"action\": null}",
+    "qwen2.5-1.5b": "{\"item\": \"chairs\", \"quantity\": null, \"action\": \"check\"}",
+    "exact_by": "qwen2.5-0.5b"
+   },
+   {
+    "id": "x057",
+    "message": "Never mind about the dolly.",
+    "tags": [
+     "negation"
+    ],
+    "expected": {
+     "item": null,
+     "quantity": null,
+     "action": null
+    },
+    "qwen2.5-0.5b": "{\"item\": null, \"quantity\": null, \"action\": null}",
+    "qwen2.5-1.5b": "{\"item\": \"dolly\", \"quantity\": null, \"action\": \"cancel\"}",
+    "exact_by": "qwen2.5-0.5b"
+   },
+   {
+    "id": "x005",
+    "message": "We need more packing tape.",
+    "tags": [
+     "missing_quantity",
+     "stated_need"
+    ],
+    "expected": {
+     "item": "packing tape",
+     "quantity": null,
+     "action": "order"
+    },
+    "qwen2.5-0.5b": "{\"item\": \"packing tape\", \"quantity\": 1, \"action\": \"order\"}",
+    "qwen2.5-1.5b": "{\"item\": \"packing tape\", \"quantity\": null, \"action\": \"order\"}",
+    "exact_by": "qwen2.5-1.5b"
+   },
+   {
+    "id": "x013",
+    "message": "Check if the whiteboard markers are in stock.",
+    "tags": [
+     "missing_quantity"
+    ],
+    "expected": {
+     "item": "whiteboard markers",
+     "quantity": null,
+     "action": "check"
+    },
+    "qwen2.5-0.5b": "{\"item\": \"whiteboard markers\", \"quantity\": null, \"action\": null}",
+    "qwen2.5-1.5b": "{\"item\": \"whiteboard markers\", \"quantity\": null, \"action\": \"check\"}",
+    "exact_by": "qwen2.5-1.5b"
+   },
+   {
+    "id": "x016",
+    "message": "Please order 4 light bulbs. Sorry, I meant 14.",
+    "tags": [
+     "correction"
+    ],
+    "expected": {
+     "item": "light bulbs",
+     "quantity": 14,
+     "action": "order"
+    },
+    "qwen2.5-0.5b": "{\"item\": \"light bulbs\", \"quantity\": 4, \"action\": \"order\"}",
+    "qwen2.5-1.5b": "{\"item\": \"light bulbs\", \"quantity\": 14, \"action\": \"order\"}",
+    "exact_by": "qwen2.5-1.5b"
+   },
+   {
+    "id": "x017",
+    "message": "Is there any bubble wrap left?",
+    "tags": [
+     "missing_quantity"
+    ],
+    "expected": {
+     "item": "bubble wrap",
+     "quantity": null,
+     "action": "check"
+    },
+    "qwen2.5-0.5b": "{\"item\": null, \"quantity\": null, \"action\": null}",
+    "qwen2.5-1.5b": "{\"item\": \"bubble wrap\", \"quantity\": null, \"action\": \"check\"}",
+    "exact_by": "qwen2.5-1.5b"
+   },
+   {
+    "id": "x021",
+    "message": "Order paper towels, not trash bags.",
+    "tags": [
+     "negation",
+     "missing_quantity"
+    ],
+    "expected": {
+     "item": "paper towels",
+     "quantity": null,
+     "action": "order"
+    },
+    "qwen2.5-0.5b": "{\"item\": null, \"quantity\": null, \"action\": \"order\"}",
+    "qwen2.5-1.5b": "{\"item\": \"paper towels\", \"quantity\": null, \"action\": \"order\"}",
+    "exact_by": "qwen2.5-1.5b"
+   },
+   {
+    "id": "x023",
+    "message": "Can you check how many pallets are in bay 3?",
+    "tags": [
+     "incidental_number",
+     "missing_quantity"
+    ],
+    "expected": {
+     "item": "pallets",
+     "quantity": null,
+     "action": "check"
+    },
+    "qwen2.5-0.5b": "{\"item\": null, \"quantity\": null, \"action\": \"check\"}",
+    "qwen2.5-1.5b": "{\"item\": \"pallets\", \"quantity\": null, \"action\": \"check\"}",
+    "exact_by": "qwen2.5-1.5b"
+   },
+   {
+    "id": "x027",
+    "message": "Please cancel.",
+    "tags": [
+     "missing_item",
+     "missing_quantity"
+    ],
+    "expected": {
+     "item": null,
+     "quantity": null,
+     "action": "cancel"
+    },
+    "qwen2.5-0.5b": "{\"action\": \"cancel\"}",
+    "qwen2.5-1.5b": "{\"item\": null, \"quantity\": null, \"action\": \"cancel\"}",
+    "exact_by": "qwen2.5-1.5b"
+   },
+   {
+    "id": "x028",
+    "message": "Order 9 rolls of masking tape and file the invoice under PO 2207.",
+    "tags": [
+     "incidental_number"
+    ],
+    "expected": {
+     "item": "masking tape",
+     "quantity": 9,
+     "action": "order"
+    },
+    "qwen2.5-0.5b": "{\"item\": \"masking tape\", \"quantity\": 9, \"action\": \"order\", \"quantity\": 9, \"action\": \"send more\"}",
+    "qwen2.5-1.5b": "{\"item\": \"rolls of masking tape\", \"quantity\": 9, \"action\": \"order\"}",
+    "exact_by": "qwen2.5-1.5b"
+   },
+   {
+    "id": "x030",
+    "message": "Check stock on the 24-inch monitors.",
+    "tags": [
+     "incidental_number",
+     "missing_quantity"
+    ],
+    "expected": {
+     "item": "24-inch monitors",
+     "quantity": null,
+     "action": "check"
+    },
+    "qwen2.5-0.5b": "{\"item\": null, \"quantity\": null, \"action\": \"check\"}",
+    "qwen2.5-1.5b": "{\"item\": \"24-inch monitors\", \"quantity\": null, \"action\": \"check\"}",
+    "exact_by": "qwen2.5-1.5b"
+   },
+   {
+    "id": "x034",
+    "message": "Order 100 envelopes. Correction: 200 envelopes.",
+    "tags": [
+     "correction"
+    ],
+    "expected": {
+     "item": "envelopes",
+     "quantity": 200,
+     "action": "order"
+    },
+    "qwen2.5-0.5b": "{\"item\": \"envelopes\", \"quantity\": 200, \"action\": null}",
+    "qwen2.5-1.5b": "{\"item\": \"envelopes\", \"quantity\": 200, \"action\": \"order\"}",
+    "exact_by": "qwen2.5-1.5b"
+   },
+   {
+    "id": "x036",
+    "message": "Cancel the toner cartridge order; it was for 4 units.",
+    "tags": [
+     "quantity_after_item"
+    ],
+    "expected": {
+     "item": "toner cartridge",
+     "quantity": 4,
+     "action": "cancel"
+    },
+    "qwen2.5-0.5b": "{\"action\": \"cancel\", \"item\": \"toner cartridge\", \"quantity\": 4, \"action\": \"check\"}",
+    "qwen2.5-1.5b": "{\"item\": \"toner cartridge\", \"quantity\": 4, \"action\": \"cancel\"}",
+    "exact_by": "qwen2.5-1.5b"
+   },
+   {
+    "id": "x039",
+    "message": "Please don't return the printer, we fixed it. Return the 2 broken keyboards instead.",
+    "tags": [
+     "negation"
+    ],
+    "expected": {
+     "item": "keyboards",
+     "quantity": 2,
+     "action": "return"
+    },
+    "qwen2.5-0.5b": "{\"item\": null, \"quantity\": null, \"action\": \"cancel\"}",
+    "qwen2.5-1.5b": "{\"item\": \"broken keyboards\", \"quantity\": 2, \"action\": \"return\"}",
+    "exact_by": "qwen2.5-1.5b"
+   },
+   {
+    "id": "x040",
+    "message": "Check whether the floor fans shipped.",
+    "tags": [
+     "missing_quantity"
+    ],
+    "expected": {
+     "item": "floor fans",
+     "quantity": null,
+     "action": "check"
+    },
+    "qwen2.5-0.5b": "{\"item\": null, \"quantity\": null, \"action\": null}",
+    "qwen2.5-1.5b": "{\"item\": \"floor fans\", \"quantity\": null, \"action\": \"check\"}",
+    "exact_by": "qwen2.5-1.5b"
+   },
+   {
+    "id": "x044",
+    "message": "How many spray bottles came in the 11/14 delivery?",
+    "tags": [
+     "incidental_number",
+     "missing_quantity"
+    ],
+    "expected": {
+     "item": "spray bottles",
+     "quantity": null,
+     "action": "check"
+    },
+    "qwen2.5-0.5b": "{\"item\": null, \"quantity\": null, \"action\": \"check\"}",
+    "qwen2.5-1.5b": "{\"item\": \"spray bottles\", \"quantity\": null, \"action\": \"check\"}",
+    "exact_by": "qwen2.5-1.5b"
+   },
+   {
+    "id": "x045",
+    "message": "Order three, no, four step stools.",
+    "tags": [
+     "correction",
+     "number_word"
+    ],
+    "expected": {
+     "item": "step stools",
+     "quantity": 4,
+     "action": "order"
+    },
+    "qwen2.5-0.5b": "{\"item\": \"step stools\", \"quantity\": 3, \"action\": \"order\"}",
+    "qwen2.5-1.5b": "{\"item\": \"step stools\", \"quantity\": 4, \"action\": \"order\"}",
+    "exact_by": "qwen2.5-1.5b"
+   },
+   {
+    "id": "x050",
+    "message": "Order 30, no, 3 first aid kits.",
+    "tags": [
+     "correction"
+    ],
+    "expected": {
+     "item": "first aid kits",
+     "quantity": 3,
+     "action": "order"
+    },
+    "qwen2.5-0.5b": "{\"item\": \"first aid kits\", \"quantity\": 30, \"action\": \"order\"}",
+    "qwen2.5-1.5b": "{\"item\": \"first aid kits\", \"quantity\": 3, \"action\": \"order\"}",
+    "exact_by": "qwen2.5-1.5b"
+   },
+   {
+    "id": "x054",
+    "message": "Can you cancel 2 of the 5 storage bins?",
+    "tags": [
+     "incidental_number"
+    ],
+    "expected": {
+     "item": "storage bins",
+     "quantity": 2,
+     "action": "cancel"
+    },
+    "qwen2.5-0.5b": "{\"action\": \"cancel\", \"quantity\": 2}",
+    "qwen2.5-1.5b": "{\"item\": \"storage bins\", \"quantity\": 2, \"action\": \"cancel\"}",
+    "exact_by": "qwen2.5-1.5b"
+   },
+   {
+    "id": "x055",
+    "message": "Order more.",
+    "tags": [
+     "missing_item",
+     "missing_quantity"
+    ],
+    "expected": {
+     "item": null,
+     "quantity": null,
+     "action": "order"
+    },
+    "qwen2.5-0.5b": "{\"item\": \"paper clips\", \"quantity\": 1, \"action\": \"order\"}",
+    "qwen2.5-1.5b": "{\"item\": null, \"quantity\": null, \"action\": \"order\"}",
+    "exact_by": "qwen2.5-1.5b"
+   }
+  ]
+ },
+ "monitor": {
+  "samples": 2236,
+  "k10temp_c_min": 59.25,
+  "k10temp_c_max": 77.75,
+  "mean_mhz_min": 2080,
+  "mean_mhz_max": 2092
+ },
+ "rtt_probe_ms": [
+  4.1,
+  7.5,
+  4.4,
+  14.9,
+  14.8,
+  15.1,
+  4.7,
+  5.2
+ ],
+ "clock_offsets_s": {
+  "extraction:qwen2.5-0.5b": 1.868,
+  "extraction:qwen2.5-1.5b": 1.87,
+  "ttft:qwen2.5-0.5b": 1.835,
+  "ttft:qwen2.5-1.5b": 1.873
+ }
+}

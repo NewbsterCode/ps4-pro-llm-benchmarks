@@ -96,3 +96,17 @@ Quality figures (macro F1, escalations) come from the private BotBrain scorecard
 | Exclusive access | Preflight was clear. During the run, 0 of 47 process snapshots had another process above 5% CPU |
 | Result | Every figure is within 3.3% of the baseline, with the same scaling shape. Prompt processing is consistently 3.2–3.3% lower; the cause has not been identified |
 | Excluded | Two earlier attempts that overlapped with desktop file indexing, and an unrelated smoke-test run taken during a concurrent build. None is published or used |
+
+## Phase 2: time to first token and inventory-extraction-v1 (2026-11-28)
+
+| | |
+|---|---|
+| Class | Measured on the PS4. These are **Phase 2 measurements**, not Phase 1 headline figures and not validation |
+| Source | [`results/phase2/2026-11-28-b48f114/`](../results/phase2/2026-11-28-b48f114/summary.json). The [results README](../results/phase2/README.md) has every table |
+| Protocol | [Phase 2 protocol v1.0](phase2-protocol.md), frozen in commit `b48f114` before any headline request. The extraction workload was frozen in `1dc029c`, before either model saw a case |
+| Timing boundary | Client monotonic clock on a LAN desktop, through an `ssh -L` tunnel, from just before the request is sent to the first streamed event with non-whitespace text. Cold also records launch → healthy. Server timings are recorded separately |
+| Cache state | Kept separate by condition. **Cold process:** a new process, with the model file 100% in the page cache. **Loaded, fresh:** 24 template tokens reused. **Loaded, cached prefix:** 96 / 480 / 2,016 tokens reused, confirmed by `cache_n` in 120 of 120 requests |
+| Sample size | Per model and length: 5 cold and 20 + 20 loaded. Extraction: 60 cases per model, same order and decoding. No percentiles are published |
+| Exclusions | None. 0 non-benchmark busy snapshots, 0 failures, 0 token-count deviations |
+| Recompute | `python3 scripts/phase2_summarize.py results/phase2/2026-11-28-b48f114 --check`, which CI also runs |
+| Known deviations | Resume-check defect and run order, listed in the protocol's [Deviations](phase2-protocol.md#deviations). No measurement was affected |

@@ -4,11 +4,18 @@
 |---|---|---|
 | 0: evidence and workspace | **done** | Recover the 2026-11-26 console evidence, verify models, build and configuration, build the [evidence map](docs/evidence-map.md) |
 | 1: CPU baseline release | **done (v1.0.0)** | Thread scaling, 30-minute sustained service, BotBrain application-deadline case study, runnable CPU benchmark, validation re-run |
-| 2: latency and structured output | planned | Time to first token; a public structured-output benchmark |
+| 2: latency and structured output | **done (v1.1.0)** | Time to first visible token (cold process, loaded fresh, loaded cached prefix) at 128 / 512 / 2,048 tokens; a public structured-extraction benchmark with an answer key ([protocol](docs/phase2-protocol.md), [results](results/phase2/README.md)) |
 | 3: operations | planned | Boot recovery, service readiness, headless operation, wall power |
 | 4: GPU | planned | Vulkan on a cloned USB install; verified GPU offload before any CPU/GPU comparison |
 
-## Phase 2: time to first token, and a public structured-output benchmark
+## Phase 2: time to first token, and a public structured-output benchmark (done, v1.1.0)
+
+Delivered as planned, with two changes of detail:
+- **Warm was split in two:** loaded with a fresh prompt, and loaded with a cached prefix.
+- **Cold means a new server process,** with the OS page cache warm. A cold console boot is Phase 3.
+
+The original plan follows.
+
 
 - **Time to first token,** warm and cold, at input lengths of about **128, 512 and 2,048 tokens**.
   - The token counts will be verified with the model's tokenizer, not estimated.
