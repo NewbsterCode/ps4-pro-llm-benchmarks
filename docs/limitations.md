@@ -38,9 +38,29 @@
   - BotBrain's deployed configuration switches;
   - burst behaviour inside the production classification stage.
 
+## Phase 2 (time to first token, extraction)
+
+- **Cold means a new process, not a cold machine.**
+  - Every cold observation restarted `llama-server` with the model file already in the OS page cache (recorded with `fincore`).
+  - A first request after a console boot also has to read the model from storage, and that was not measured; it belongs to Phase 3.
+- **Small samples:**
+  - 5 cold and 20 warm observations per model, length and condition. We publish medians and ranges, and no percentiles.
+  - The extraction workload has 60 cases. Differences of a few cases between the models are within what chance could produce; see the sign test in the [results](../results/phase2/README.md).
+- **One synthetic task, written by one author.**
+  - `inventory-extraction-v1` tests a narrow skill: three fields from one short message.
+  - The answer key and the accepted item spellings are one person's reading of the rules.
+  - Accuracy on this task says nothing about other tasks, longer inputs or other prompts.
+- **One prompt and unconstrained output.**
+  - With llama.cpp's JSON-schema grammar the valid-JSON rate would be forced to 100%, but field accuracy might differ. We did not test that.
+  - We also did not tune the prompt for either model.
+- **One request at a time, over a LAN SSH tunnel.** Time to first token includes about one tunnel round trip. Concurrent requests queue behind each other on the single server slot, and were not measured.
+- **The output summaries were capped at 64 tokens.** Request completion times depend on how much each model chose to write, so they are not a decode-speed benchmark.
+
 ## Claims we do not make
 
 - That the PS4 Pro is a good or cost-effective LLM server in general.
 - That any result transfers to other PS4 units, firmware or kernels.
 - That the BotBrain classifier is ready for live use. It is not, and it remains shadow-only.
 - Anything about GPU performance on this console.
+- That the extraction result ranks the two models in general, or for BotBrain's private task.
+- A time to first token after a cold boot of the console.

@@ -1,0 +1,60 @@
+{"id": "x001", "tags": ["basic"], "message": "Please order 12 boxes of printer paper."}
+{"id": "x002", "tags": ["basic"], "message": "Can you send back the 3 damaged office chairs?"}
+{"id": "x003", "tags": ["basic"], "message": "Cancel the order for 40 shipping labels."}
+{"id": "x004", "tags": ["missing_quantity"], "message": "How many AA batteries do we have left?"}
+{"id": "x005", "tags": ["missing_quantity", "stated_need"], "message": "We need more packing tape."}
+{"id": "x006", "tags": ["missing_item"], "message": "Order 5 more."}
+{"id": "x007", "tags": ["no_action"], "message": "The pallet jack arrived yesterday."}
+{"id": "x008", "tags": ["negation"], "message": "Don't order any more coffee filters."}
+{"id": "x009", "tags": ["correction"], "message": "Order 6 extension cords. Actually, make that 8."}
+{"id": "x010", "tags": ["incidental_number"], "message": "Please order 10 mop heads for room 214."}
+{"id": "x011", "tags": ["number_word"], "message": "Order two cases of hand soap."}
+{"id": "x012", "tags": ["incidental_number", "missing_quantity"], "message": "Return the safety goggles from order #5531."}
+{"id": "x013", "tags": ["missing_quantity"], "message": "Check if the whiteboard markers are in stock."}
+{"id": "x014", "tags": ["negation", "incidental_number"], "message": "We still have 30 trash bags, so no need to reorder."}
+{"id": "x015", "tags": ["basic"], "message": "Cancel the 15 zip ties, we found some in the back."}
+{"id": "x016", "tags": ["correction"], "message": "Please order 4 light bulbs. Sorry, I meant 14."}
+{"id": "x017", "tags": ["missing_quantity"], "message": "Is there any bubble wrap left?"}
+{"id": "x018", "tags": ["basic"], "message": "Send back 2 of the folding tables."}
+{"id": "x019", "tags": ["basic"], "message": "Please return the 7 boxes of staples; they were the wrong size."}
+{"id": "x020", "tags": ["negation"], "message": "Don't cancel the paper towel order."}
+{"id": "x021", "tags": ["negation", "missing_quantity"], "message": "Order paper towels, not trash bags."}
+{"id": "x022", "tags": ["correction", "no_action"], "message": "Order 20 pens. Never mind, we don't need them."}
+{"id": "x023", "tags": ["incidental_number", "missing_quantity"], "message": "Can you check how many pallets are in bay 3?"}
+{"id": "x024", "tags": ["quantity_after_item"], "message": "Please reorder the label printer ribbons, 3 rolls."}
+{"id": "x025", "tags": ["missing_item", "missing_quantity"], "message": "Return the extra one."}
+{"id": "x026", "tags": ["no_action", "incidental_number"], "message": "Last week we ordered 50 cable ties."}
+{"id": "x027", "tags": ["missing_item", "missing_quantity"], "message": "Please cancel."}
+{"id": "x028", "tags": ["incidental_number"], "message": "Order 9 rolls of masking tape and file the invoice under PO 2207."}
+{"id": "x029", "tags": ["incidental_number"], "message": "We're down to 2 toner cartridges, please order 6."}
+{"id": "x030", "tags": ["incidental_number", "missing_quantity"], "message": "Check stock on the 24-inch monitors."}
+{"id": "x031", "tags": ["incidental_number"], "message": "Order 3 of the 12-port network switches."}
+{"id": "x032", "tags": ["number_word"], "message": "Please return five of the headsets."}
+{"id": "x033", "tags": ["negation"], "message": "No need to check on the ladders."}
+{"id": "x034", "tags": ["correction"], "message": "Order 100 envelopes. Correction: 200 envelopes."}
+{"id": "x035", "tags": ["missing_quantity"], "message": "Could you order some sticky notes?"}
+{"id": "x036", "tags": ["quantity_after_item"], "message": "Cancel the toner cartridge order; it was for 4 units."}
+{"id": "x037", "tags": ["no_action"], "message": "Thanks, the gloves came in fine."}
+{"id": "x038", "tags": ["basic"], "message": "Order 8 boxes of nitrile gloves, size large."}
+{"id": "x039", "tags": ["negation"], "message": "Please don't return the printer, we fixed it. Return the 2 broken keyboards instead."}
+{"id": "x040", "tags": ["missing_quantity"], "message": "Check whether the floor fans shipped."}
+{"id": "x041", "tags": ["no_action", "incidental_number"], "message": "It's 3 pm and we're out of coffee."}
+{"id": "x042", "tags": ["basic"], "message": "Order 1 replacement battery for the forklift."}
+{"id": "x043", "tags": ["missing_item"], "message": "Return 6."}
+{"id": "x044", "tags": ["incidental_number", "missing_quantity"], "message": "How many spray bottles came in the 11/14 delivery?"}
+{"id": "x045", "tags": ["correction", "number_word"], "message": "Order three, no, four step stools."}
+{"id": "x046", "tags": ["incidental_number", "missing_quantity"], "message": "We have 12 desk lamps on backorder; just check the status."}
+{"id": "x047", "tags": ["missing_quantity"], "message": "Please return the defective drill."}
+{"id": "x048", "tags": ["incidental_number"], "message": "Order 25 hairnets for the 2nd shift."}
+{"id": "x049", "tags": ["negation"], "message": "I don't think we should cancel the chairs."}
+{"id": "x050", "tags": ["correction"], "message": "Order 30, no, 3 first aid kits."}
+{"id": "x051", "tags": ["basic"], "message": "Order another 10 ink pens."}
+{"id": "x052", "tags": ["incidental_number", "missing_quantity"], "message": "Check on order 8812 for the clipboards."}
+{"id": "x053", "tags": ["incidental_number"], "message": "We received 40 binders but only ordered 30, please send back 10."}
+{"id": "x054", "tags": ["incidental_number"], "message": "Can you cancel 2 of the 5 storage bins?"}
+{"id": "x055", "tags": ["missing_item", "missing_quantity"], "message": "Order more."}
+{"id": "x056", "tags": ["number_word"], "message": "Order eleven safety vests."}
+{"id": "x057", "tags": ["negation"], "message": "Never mind about the dolly."}
+{"id": "x058", "tags": ["stated_need"], "message": "I need 2 more monitor stands."}
+{"id": "x059", "tags": ["negation", "correction"], "message": "Don't order 10 rolls of tape; order 12."}
+{"id": "x060", "tags": ["incidental_number", "stated_need", "missing_quantity"], "message": "Our team of 6 needs more notebooks."}

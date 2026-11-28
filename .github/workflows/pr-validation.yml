@@ -42,6 +42,60 @@ jobs:
             rm -rf /tmp/check
           done
 
+      - name: "Phase 2: frozen workloads match their manifests"
+        run: |
+          (cd workloads/inventory-extraction-v1 && sha256sum -c MANIFEST.sha256)
+          (cd workloads/ttft-prompts-v1 && sha256sum -c MANIFEST.sha256)
+
+      - name: "Phase 2: scoring rules self-test"
+        run: python3 scripts/phase2_scoring.py
+
+      - name: "Phase 2: summaries recompute from the request-level data"
+        run: |
+          for d in results/phase2/*/; do python3 scripts/phase2_summarize.py "$d" --check; done
+
+      - name: "Phase 2: published tables match the recomputed summary"
+        run: |
+          python3 - <<'PY'
+          import pathlib, sys
+          # Every data row of each run's generated summary.md must appear verbatim in results/phase2/README.md.
+          readme = pathlib.Path("results/phase2/README.md").read_text(encoding="utf-8")
+          bad = []
+          for md in sorted(pathlib.Path("results/phase2").glob("*/summary.md")):
+              for row in md.read_text(encoding="utf-8").splitlines():
+                  if row.startswith("| ") and not row.startswith("| model") and row not in readme:
+                      bad.append(f"{md}: row missing or stale in results/phase2/README.md: {row}")
+          print("\n".join(bad) or "published Phase 2 tables match summary.md")
+          sys.exit(1 if bad else 0)
+          PY
+
+      - name: "Phase 2: no private host details in published data"
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          # Home directories, Windows user paths, user@host targets, and IPv4 addresses other than
+          # loopback/wildcard. llama-server log lines start with an elapsed-time stamp like 0.00.002.225,
+          # which is skipped.
+          pat = re.compile(r"/home/[a-z]|[A-Za-z]:\\\\?Users|\b[a-z_][a-z0-9_-]*@[a-z0-9.-]+:|(?<![\d.])(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})(?![\d.])")
+          roots = ["results/phase2", "workloads", "bench/phase2", "docs/phase2-protocol.md"]
+          bad = []
+          for root in roots:
+              files = [pathlib.Path(root)] if pathlib.Path(root).is_file() else pathlib.Path(root).rglob("*")
+              for f in files:
+                  if not f.is_file():
+                      continue
+                  for n, line in enumerate(f.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+                      line = re.sub(r"^\d+\.\d{2}\.\d{3}\.\d{3} ", "", line)
+                      for m in pat.finditer(line):
+                          if m.group(1) is not None:
+                              octets = [int(g) for g in m.groups()]
+                              if max(octets) > 255 or m.group(0) in ("127.0.0.1", "0.0.0.0"):
+                                  continue
+                          bad.append(f"{f}:{n}: {m.group(0)}")
+          print("\n".join(bad[:20]) or "no private host details")
+          sys.exit(1 if bad else 0)
+          PY
+
       - name: Figures regenerate identically
         run: |
           python3 scripts/make_figures.py

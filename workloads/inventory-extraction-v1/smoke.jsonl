@@ -1,0 +1,6 @@
+{"id": "s01", "message": "Order 7 rolls of twine.", "expected": {"item": "twine", "quantity": 7, "action": "order"}}
+{"id": "s02", "message": "Cancel the 2 water coolers.", "expected": {"item": "water coolers", "quantity": 2, "action": "cancel"}}
+{"id": "s03", "message": "Do we have any duct tape?", "expected": {"item": "duct tape", "quantity": null, "action": "check"}}
+{"id": "s04", "message": "The cart is broken.", "expected": {"item": null, "quantity": null, "action": null}}
+{"id": "s05", "message": "Return 3 of the lamps. Sorry, 4.", "expected": {"item": "lamps", "quantity": 4, "action": "return"}}
+{"id": "s06", "message": "Don't order more cups.", "expected": {"item": null, "quantity": null, "action": null}}

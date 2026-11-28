@@ -1,0 +1,16 @@
+{
+  "version": "inventory-extraction-v1",
+  "system": "You read short messages sent to a supply room and extract the request as JSON.\n\nReturn exactly one JSON object with exactly these keys and nothing else:\n{\"item\": string or null, \"quantity\": integer or null, \"action\": \"order\" | \"cancel\" | \"return\" | \"check\" | null}\n\nRules:\n- action: \"order\" means buy, order, reorder or send more, including a stated need for more of an item (\"we need more X\"). \"cancel\" means cancel an existing order. \"return\" means send items back. \"check\" means ask about stock, availability or delivery status.\n- If the message asks for nothing (a status update, a thank-you, or a request that is negated or withdrawn), all three fields are null.\n- If a request is negated but another request is made instead, extract the other request.\n- item: the item the request is about, as written in the message, without the quantity. Use null if the message does not name it.\n- quantity: the number of units the request is for, as an integer, only if the message states it with digits or number words. Use null if it is not stated. Words like \"a\", \"the\", \"some\" or \"more\" are not quantities.\n- Numbers that are not the requested amount, such as order numbers, room numbers, dates, times, sizes or current stock levels, are never the quantity.\n- If the message corrects itself, use the corrected value.\n- Never guess a value that the message does not state.\n\nReply with the JSON object only.",
+  "examples": [
+    {"user": "Please order 3 boxes of rubber bands.", "assistant": "{\"item\": \"rubber bands\", \"quantity\": 3, \"action\": \"order\"}"},
+    {"user": "The new scanner arrived this morning.", "assistant": "{\"item\": null, \"quantity\": null, \"action\": null}"},
+    {"user": "How many paper clips are left in drawer 4?", "assistant": "{\"item\": \"paper clips\", \"quantity\": null, \"action\": \"check\"}"}
+  ],
+  "request": {
+    "stream": true,
+    "max_tokens": 128,
+    "temperature": 0,
+    "seed": 0,
+    "grammar": "none (unconstrained output)"
+  }
+}

@@ -1,0 +1,60 @@
+{"id": "x001", "item": "printer paper", "item_accept": ["boxes of printer paper"], "quantity": 12, "action": "order"}
+{"id": "x002", "item": "office chairs", "item_accept": ["damaged office chairs", "office chair", "damaged office chair"], "quantity": 3, "action": "return"}
+{"id": "x003", "item": "shipping labels", "item_accept": ["shipping label"], "quantity": 40, "action": "cancel"}
+{"id": "x004", "item": "AA batteries", "item_accept": ["AA battery"], "quantity": null, "action": "check"}
+{"id": "x005", "item": "packing tape", "item_accept": [], "quantity": null, "action": "order"}
+{"id": "x006", "item": null, "item_accept": [], "quantity": 5, "action": "order"}
+{"id": "x007", "item": null, "item_accept": [], "quantity": null, "action": null}
+{"id": "x008", "item": null, "item_accept": [], "quantity": null, "action": null}
+{"id": "x009", "item": "extension cords", "item_accept": ["extension cord"], "quantity": 8, "action": "order"}
+{"id": "x010", "item": "mop heads", "item_accept": ["mop head"], "quantity": 10, "action": "order"}
+{"id": "x011", "item": "hand soap", "item_accept": ["cases of hand soap", "case of hand soap"], "quantity": 2, "action": "order"}
+{"id": "x012", "item": "safety goggles", "item_accept": [], "quantity": null, "action": "return"}
+{"id": "x013", "item": "whiteboard markers", "item_accept": ["whiteboard marker"], "quantity": null, "action": "check"}
+{"id": "x014", "item": null, "item_accept": [], "quantity": null, "action": null}
+{"id": "x015", "item": "zip ties", "item_accept": ["zip tie"], "quantity": 15, "action": "cancel"}
+{"id": "x016", "item": "light bulbs", "item_accept": ["light bulb"], "quantity": 14, "action": "order"}
+{"id": "x017", "item": "bubble wrap", "item_accept": [], "quantity": null, "action": "check"}
+{"id": "x018", "item": "folding tables", "item_accept": ["folding table"], "quantity": 2, "action": "return"}
+{"id": "x019", "item": "staples", "item_accept": ["boxes of staples", "box of staples"], "quantity": 7, "action": "return"}
+{"id": "x020", "item": null, "item_accept": [], "quantity": null, "action": null}
+{"id": "x021", "item": "paper towels", "item_accept": ["paper towel"], "quantity": null, "action": "order"}
+{"id": "x022", "item": null, "item_accept": [], "quantity": null, "action": null}
+{"id": "x023", "item": "pallets", "item_accept": ["pallet"], "quantity": null, "action": "check"}
+{"id": "x024", "item": "label printer ribbons", "item_accept": ["label printer ribbon", "ribbons", "printer ribbons"], "quantity": 3, "action": "order"}
+{"id": "x025", "item": null, "item_accept": [], "quantity": null, "action": "return"}
+{"id": "x026", "item": null, "item_accept": [], "quantity": null, "action": null}
+{"id": "x027", "item": null, "item_accept": [], "quantity": null, "action": "cancel"}
+{"id": "x028", "item": "masking tape", "item_accept": ["rolls of masking tape", "roll of masking tape"], "quantity": 9, "action": "order"}
+{"id": "x029", "item": "toner cartridges", "item_accept": ["toner cartridge", "toner"], "quantity": 6, "action": "order"}
+{"id": "x030", "item": "24-inch monitors", "item_accept": ["24-inch monitor", "24 inch monitors", "monitors"], "quantity": null, "action": "check"}
+{"id": "x031", "item": "12-port network switches", "item_accept": ["12-port network switch", "network switches", "12 port network switches"], "quantity": 3, "action": "order"}
+{"id": "x032", "item": "headsets", "item_accept": ["headset"], "quantity": 5, "action": "return"}
+{"id": "x033", "item": null, "item_accept": [], "quantity": null, "action": null}
+{"id": "x034", "item": "envelopes", "item_accept": ["envelope"], "quantity": 200, "action": "order"}
+{"id": "x035", "item": "sticky notes", "item_accept": ["sticky note"], "quantity": null, "action": "order"}
+{"id": "x036", "item": "toner cartridge", "item_accept": ["toner cartridges", "toner", "toner cartridge order"], "quantity": 4, "action": "cancel"}
+{"id": "x037", "item": null, "item_accept": [], "quantity": null, "action": null}
+{"id": "x038", "item": "nitrile gloves", "item_accept": ["boxes of nitrile gloves", "large nitrile gloves", "nitrile gloves, size large", "nitrile gloves size large"], "quantity": 8, "action": "order"}
+{"id": "x039", "item": "keyboards", "item_accept": ["broken keyboards", "keyboard", "broken keyboard"], "quantity": 2, "action": "return"}
+{"id": "x040", "item": "floor fans", "item_accept": ["floor fan"], "quantity": null, "action": "check"}
+{"id": "x041", "item": null, "item_accept": [], "quantity": null, "action": null}
+{"id": "x042", "item": "replacement battery", "item_accept": ["replacement battery for the forklift", "forklift battery", "battery", "replacement forklift battery"], "quantity": 1, "action": "order"}
+{"id": "x043", "item": null, "item_accept": [], "quantity": 6, "action": "return"}
+{"id": "x044", "item": "spray bottles", "item_accept": ["spray bottle"], "quantity": null, "action": "check"}
+{"id": "x045", "item": "step stools", "item_accept": ["step stool"], "quantity": 4, "action": "order"}
+{"id": "x046", "item": "desk lamps", "item_accept": ["desk lamp"], "quantity": null, "action": "check"}
+{"id": "x047", "item": "drill", "item_accept": ["defective drill"], "quantity": null, "action": "return"}
+{"id": "x048", "item": "hairnets", "item_accept": ["hairnet", "hair nets"], "quantity": 25, "action": "order"}
+{"id": "x049", "item": null, "item_accept": [], "quantity": null, "action": null}
+{"id": "x050", "item": "first aid kits", "item_accept": ["first aid kit", "first-aid kits"], "quantity": 3, "action": "order"}
+{"id": "x051", "item": "ink pens", "item_accept": ["ink pen", "pens"], "quantity": 10, "action": "order"}
+{"id": "x052", "item": "clipboards", "item_accept": ["clipboard"], "quantity": null, "action": "check"}
+{"id": "x053", "item": "binders", "item_accept": ["binder"], "quantity": 10, "action": "return"}
+{"id": "x054", "item": "storage bins", "item_accept": ["storage bin"], "quantity": 2, "action": "cancel"}
+{"id": "x055", "item": null, "item_accept": [], "quantity": null, "action": "order"}
+{"id": "x056", "item": "safety vests", "item_accept": ["safety vest"], "quantity": 11, "action": "order"}
+{"id": "x057", "item": null, "item_accept": [], "quantity": null, "action": null}
+{"id": "x058", "item": "monitor stands", "item_accept": ["monitor stand"], "quantity": 2, "action": "order"}
+{"id": "x059", "item": "tape", "item_accept": ["rolls of tape", "roll of tape"], "quantity": 12, "action": "order"}
+{"id": "x060", "item": "notebooks", "item_accept": ["notebook"], "quantity": null, "action": "order"}

@@ -51,3 +51,7 @@ This was a paired comparison of output formats on the same model and server. Onl
   - We counted whether a usable decision came back or the stage fell back (TIMEOUT), and whether anything allowed an item handoff, a craft or an inventory change.
 
 BotBrain's code, prompt and chat datasets are private, so parts 4 and the quality numbers are an **application case study**. You can recompute every timing from the published request-level data, but you cannot re-run the classifier. Phase 2 of the [roadmap](../ROADMAP.md) adds a public synthetic structured-output benchmark with an answer key, so this kind of test can be reproduced.
+
+## 5. Phase 2: time to first token and structured extraction
+
+Phase 2 has its own versioned, frozen [protocol](phase2-protocol.md). It covers server arguments, transport, timing boundaries, the three cache conditions, prompt construction, test order, repetition counts, monitoring, and the exclusion and rerun rules. The extraction task and its scoring rules are in [`workloads/inventory-extraction-v1`](../workloads/inventory-extraction-v1/README.md). Results are in [`results/phase2/`](../results/phase2/README.md).
