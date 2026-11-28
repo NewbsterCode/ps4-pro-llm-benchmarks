@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" width="640" height="270" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Warm classifier latency by output format, Qwen2.5-1.5B on PS4 Pro</title>
+<desc id="d">Production JSON median 3041 ms, p95 3602 ms; compact format median 1453 ms, p95 2077 ms; n=166 requests each. Deadline 2,500 ms.</desc>
+<rect width="640" height="270" fill="#ffffff"/>
+<text x="24.0" y="26.0" font-size="16" fill="#161e2d" text-anchor="start" font-weight="600">Warm end-to-end latency per classification, by output format</text>
+<text x="24.0" y="46.0" font-size="12" fill="#4f5a70" text-anchor="start" font-weight="400">Qwen2.5-1.5B-Instruct Q4_K_M · 1 server slot · n = 166 timed requests per format (83 lines × 2 passes)</text>
+<line x1="190.0" x2="190.0" y1="74" y2="208" stroke="#d9dfec"/>
+<text x="190.0" y="226.0" font-size="12" fill="#4f5a70" text-anchor="middle" font-weight="400">0.0</text>
+<line x1="241.2" x2="241.2" y1="74" y2="208" stroke="#d9dfec"/>
+<text x="241.2" y="226.0" font-size="12" fill="#4f5a70" text-anchor="middle" font-weight="400">0.5</text>
+<line x1="292.5" x2="292.5" y1="74" y2="208" stroke="#d9dfec"/>
+<text x="292.5" y="226.0" font-size="12" fill="#4f5a70" text-anchor="middle" font-weight="400">1.0</text>
+<line x1="343.8" x2="343.8" y1="74" y2="208" stroke="#d9dfec"/>
+<text x="343.8" y="226.0" font-size="12" fill="#4f5a70" text-anchor="middle" font-weight="400">1.5</text>
+<line x1="395.0" x2="395.0" y1="74" y2="208" stroke="#d9dfec"/>
+<text x="395.0" y="226.0" font-size="12" fill="#4f5a70" text-anchor="middle" font-weight="400">2.0</text>
+<line x1="446.2" x2="446.2" y1="74" y2="208" stroke="#d9dfec"/>
+<text x="446.2" y="226.0" font-size="12" fill="#4f5a70" text-anchor="middle" font-weight="400">2.5</text>
+<line x1="497.5" x2="497.5" y1="74" y2="208" stroke="#d9dfec"/>
+<text x="497.5" y="226.0" font-size="12" fill="#4f5a70" text-anchor="middle" font-weight="400">3.0</text>
+<line x1="548.8" x2="548.8" y1="74" y2="208" stroke="#d9dfec"/>
+<text x="548.8" y="226.0" font-size="12" fill="#4f5a70" text-anchor="middle" font-weight="400">3.5</text>
+<line x1="600.0" x2="600.0" y1="74" y2="208" stroke="#d9dfec"/>
+<text x="600.0" y="226.0" font-size="12" fill="#4f5a70" text-anchor="middle" font-weight="400">4.0</text>
+<text x="395.0" y="254.0" font-size="12" fill="#4f5a70" text-anchor="middle" font-weight="400">seconds (desktop → SSH tunnel → PS4, client wall time)</text>
+<line x1="446.2" x2="446.2" y1="66" y2="208" stroke="#161e2d" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="451.2" y="72.0" font-size="11" fill="#161e2d" text-anchor="start" font-weight="400">BotBrain deadline 2.5 s</text>
+<text x="24.0" y="106.0" font-size="13" fill="#161e2d" text-anchor="start" font-weight="600">A: Production JSON</text>
+<text x="24.0" y="122.0" font-size="11" fill="#4f5a70" text-anchor="start" font-weight="400">≈28 output tokens</text>
+<line x1="501.7" x2="559.2" y1="108" y2="108" stroke="#244db8" stroke-width="2"/>
+<circle cx="501.7" cy="108" r="6" fill="#244db8" stroke="#ffffff" stroke-width="2"><title>Production JSON: median 3041 ms (n=166)</title></circle>
+<rect x="554.2" y="103" width="10" height="10" fill="#ffffff" stroke="#244db8" stroke-width="2"><title>Production JSON: p95 3602 ms (n=166)</title></rect>
+<text x="501.7" y="96.0" font-size="11" fill="#161e2d" text-anchor="middle" font-weight="400">median 3.04</text>
+<text x="559.2" y="130.0" font-size="11" fill="#161e2d" text-anchor="middle" font-weight="400">p95 3.60</text>
+<text x="24.0" y="168.0" font-size="13" fill="#161e2d" text-anchor="start" font-weight="600">C: Compact pipe format</text>
+<text x="24.0" y="184.0" font-size="11" fill="#4f5a70" text-anchor="start" font-weight="400">≈10.5 output tokens</text>
+<line x1="338.9" x2="402.9" y1="170" y2="170" stroke="#244db8" stroke-width="2"/>
+<circle cx="338.9" cy="170" r="6" fill="#244db8" stroke="#ffffff" stroke-width="2"><title>Compact pipe format: median 1453 ms (n=166)</title></circle>
+<rect x="397.9" y="165" width="10" height="10" fill="#ffffff" stroke="#244db8" stroke-width="2"><title>Compact pipe format: p95 2077 ms (n=166)</title></rect>
+<text x="338.9" y="158.0" font-size="11" fill="#161e2d" text-anchor="middle" font-weight="400">median 1.45</text>
+<text x="402.9" y="192.0" font-size="11" fill="#161e2d" text-anchor="middle" font-weight="400">p95 2.08</text>
+</svg>

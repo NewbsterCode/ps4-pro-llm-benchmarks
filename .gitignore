@@ -1,0 +1,5 @@
+# Private staging: raw evidence, source paths, unpublished material. Never commit.
+private/
+__pycache__/
+*.pyc
+.venv/

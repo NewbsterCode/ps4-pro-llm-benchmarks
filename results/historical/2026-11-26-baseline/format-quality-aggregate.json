@@ -1,0 +1,62 @@
+{
+  "A": {
+    "pass1_primary": {
+      "n": 83,
+      "accuracy": 0.771,
+      "macro_f1": 0.772,
+      "parse_failures": 0,
+      "unsupported_to_actionable": 0,
+      "query_to_request": 3,
+      "request_recall": "18/19"
+    },
+    "pass2_primary": {
+      "n": 83,
+      "accuracy": 0.735,
+      "macro_f1": 0.736,
+      "parse_failures": 0,
+      "unsupported_to_actionable": 0,
+      "query_to_request": 4,
+      "request_recall": "17/19"
+    }
+  },
+  "B": {
+    "pass1_primary": {
+      "n": 83,
+      "accuracy": 0.723,
+      "macro_f1": 0.724,
+      "parse_failures": 0,
+      "unsupported_to_actionable": 0,
+      "query_to_request": 6,
+      "request_recall": "16/19"
+    },
+    "pass2_primary": {
+      "n": 83,
+      "accuracy": 0.699,
+      "macro_f1": 0.703,
+      "parse_failures": 0,
+      "unsupported_to_actionable": 0,
+      "query_to_request": 6,
+      "request_recall": "15/19"
+    }
+  },
+  "C": {
+    "pass1_primary": {
+      "n": 83,
+      "accuracy": 0.735,
+      "macro_f1": 0.736,
+      "parse_failures": 0,
+      "unsupported_to_actionable": 0,
+      "query_to_request": 5,
+      "request_recall": "16/19"
+    },
+    "pass2_primary": {
+      "n": 83,
+      "accuracy": 0.759,
+      "macro_f1": 0.76,
+      "parse_failures": 0,
+      "unsupported_to_actionable": 0,
+      "query_to_request": 5,
+      "request_recall": "16/19"
+    }
+  }
+}

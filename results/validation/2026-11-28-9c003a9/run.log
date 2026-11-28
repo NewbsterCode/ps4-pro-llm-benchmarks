@@ -1,0 +1,6 @@
+2026-11-28T02:37:53Z llama.cpp at 9c003a97ab34a69cc49243f9b02014038205ffae
+2026-11-28T02:37:53Z skipping build (--skip-build)
+2026-11-28T02:37:59Z model qwen2.5-0.5b sha256 verified
+2026-11-28T02:38:04Z llama-bench -t 4,6,8 -p 128 -n 64 -r 5
+2026-11-28T02:39:43Z benchmark done in 99 s
+2026-11-28T02:39:43Z results in ~/.ps4-llm-repro/results/release-validation-final

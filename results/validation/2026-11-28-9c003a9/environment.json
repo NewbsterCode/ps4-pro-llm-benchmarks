@@ -1,0 +1,28 @@
+{
+  "llama_cpp_commit": "9c003a97ab34a69cc49243f9b02014038205ffae",
+  "model": "qwen2.5-0.5b",
+  "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "threads": [
+    4,
+    6,
+    8
+  ],
+  "prompt_tokens": 128,
+  "gen_tokens": 64,
+  "repetitions": 5,
+  "kernel": "7.1.7-Strawberry-General-FullLTO+",
+  "machine": "x86_64",
+  "cpu_model": "DG1501SML87LB",
+  "logical_cpus": 8,
+  "simd": {
+    "sse4_2": true,
+    "avx": true,
+    "f16c": true,
+    "fma": false,
+    "avx2": false,
+    "avx512f": false
+  },
+  "mem_total_gib": 6.74,
+  "compiler": "cc (GCC) 15.2.1 20260103",
+  "cmake": "cmake version 4.2.1"
+}

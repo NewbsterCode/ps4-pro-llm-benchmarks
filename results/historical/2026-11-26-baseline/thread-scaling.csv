@@ -1,0 +1,7 @@
+model,quant,model_size_mib,params_m,backend,threads,test,kind,n_prompt,n_gen,tokens_per_s_mean,tokens_per_s_stddev,repetitions,build_commit
+Qwen2.5-0.5B-Instruct,Q4_K_M,462.96,630.17,CPU,4,pp128,prompt_processing,128,0,32.97,0.00,3,9c003a9
+Qwen2.5-0.5B-Instruct,Q4_K_M,462.96,630.17,CPU,4,tg64,generation,0,64,16.68,0.03,3,9c003a9
+Qwen2.5-0.5B-Instruct,Q4_K_M,462.96,630.17,CPU,6,pp128,prompt_processing,128,0,48.12,0.00,3,9c003a9
+Qwen2.5-0.5B-Instruct,Q4_K_M,462.96,630.17,CPU,6,tg64,generation,0,64,22.76,0.03,3,9c003a9
+Qwen2.5-0.5B-Instruct,Q4_K_M,462.96,630.17,CPU,8,pp128,prompt_processing,128,0,63.15,0.41,3,9c003a9
+Qwen2.5-0.5B-Instruct,Q4_K_M,462.96,630.17,CPU,8,tg64,generation,0,64,27.37,0.16,3,9c003a9

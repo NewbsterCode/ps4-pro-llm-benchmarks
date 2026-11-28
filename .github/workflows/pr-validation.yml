@@ -1,0 +1,63 @@
+# Satisfies the org ruleset check "NBC / PR validation" (ruleset
+# "NBC - Pull Request Review and Validation"). Read-only token, no secrets,
+# no publishing. Does not run the benchmark itself (that needs the console).
+name: NBC
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pr-validation:
+    name: NBC / PR validation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Shell syntax
+        run: bash -n bench/run-cpu-bench.sh
+
+      - name: Headline numbers match the published data
+        run: python3 scripts/verify_results.py results/validation/*/
+
+      - name: Validation summaries regenerate identically
+        run: |
+          for d in results/validation/*/; do
+            cp -r "$d" /tmp/check && python3 bench/summarize.py /tmp/check > /dev/null
+            diff <(python3 -c "import json,sys;print(json.dumps(json.load(open(sys.argv[1]))['results'],sort_keys=True))" "$d/summary.json") \
+                 <(python3 -c "import json,sys;print(json.dumps(json.load(open(sys.argv[1]))['results'],sort_keys=True))" /tmp/check/summary.json)
+            rm -rf /tmp/check
+          done
+
+      - name: Figures regenerate identically
+        run: |
+          python3 scripts/make_figures.py
+          git diff --exit-code -- figures/
+
+      - name: Relative links resolve
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          bad = []
+          for md in pathlib.Path('.').rglob('*.md'):
+              for target in re.findall(r'\]\(([^)#\s]+)', md.read_text(encoding='utf-8')):
+                  if target.startswith(('http://', 'https://', 'mailto:')):
+                      continue
+                  if not (md.parent / target).exists():
+                      bad.append(f'{md}: {target}')
+          print('\n'.join(bad) or 'all relative links resolve')
+          sys.exit(1 if bad else 0)
+          PY

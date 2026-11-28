@@ -1,0 +1,177 @@
+{
+  "environment": {
+    "llama_cpp_commit": "9c003a97ab34a69cc49243f9b02014038205ffae",
+    "model": "qwen2.5-0.5b",
+    "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "threads": [
+      4,
+      6,
+      8
+    ],
+    "prompt_tokens": 128,
+    "gen_tokens": 64,
+    "repetitions": 5,
+    "kernel": "7.1.7-Strawberry-General-FullLTO+",
+    "machine": "x86_64",
+    "cpu_model": "DG1501SML87LB",
+    "logical_cpus": 8,
+    "simd": {
+      "sse4_2": true,
+      "avx": true,
+      "f16c": true,
+      "fma": false,
+      "avx2": false,
+      "avx512f": false
+    },
+    "mem_total_gib": 6.74,
+    "compiler": "cc (GCC) 15.2.1 20260103",
+    "cmake": "cmake version 4.2.1"
+  },
+  "results": [
+    {
+      "model": "qwen2.5-0.5b",
+      "model_type": "qwen2 1B Q4_K - Medium",
+      "backend": "CPU",
+      "threads": 4,
+      "test": "pp128",
+      "kind": "prompt_processing",
+      "n_prompt": 128,
+      "n_gen": 0,
+      "repetitions": 5,
+      "tokens_per_s_mean": 31.9,
+      "tokens_per_s_stddev": 0.01,
+      "samples_ts": [
+        31.91,
+        31.902,
+        31.897,
+        31.879,
+        31.909
+      ],
+      "build_commit": "9c003a97a"
+    },
+    {
+      "model": "qwen2.5-0.5b",
+      "model_type": "qwen2 1B Q4_K - Medium",
+      "backend": "CPU",
+      "threads": 6,
+      "test": "pp128",
+      "kind": "prompt_processing",
+      "n_prompt": 128,
+      "n_gen": 0,
+      "repetitions": 5,
+      "tokens_per_s_mean": 46.57,
+      "tokens_per_s_stddev": 0.01,
+      "samples_ts": [
+        46.587,
+        46.569,
+        46.576,
+        46.576,
+        46.566
+      ],
+      "build_commit": "9c003a97a"
+    },
+    {
+      "model": "qwen2.5-0.5b",
+      "model_type": "qwen2 1B Q4_K - Medium",
+      "backend": "CPU",
+      "threads": 8,
+      "test": "pp128",
+      "kind": "prompt_processing",
+      "n_prompt": 128,
+      "n_gen": 0,
+      "repetitions": 5,
+      "tokens_per_s_mean": 61.05,
+      "tokens_per_s_stddev": 0.36,
+      "samples_ts": [
+        61.193,
+        61.194,
+        61.475,
+        60.865,
+        60.529
+      ],
+      "build_commit": "9c003a97a"
+    },
+    {
+      "model": "qwen2.5-0.5b",
+      "model_type": "qwen2 1B Q4_K - Medium",
+      "backend": "CPU",
+      "threads": 4,
+      "test": "tg64",
+      "kind": "generation",
+      "n_prompt": 0,
+      "n_gen": 64,
+      "repetitions": 5,
+      "tokens_per_s_mean": 16.65,
+      "tokens_per_s_stddev": 0.01,
+      "samples_ts": [
+        16.647,
+        16.655,
+        16.648,
+        16.665,
+        16.657
+      ],
+      "build_commit": "9c003a97a"
+    },
+    {
+      "model": "qwen2.5-0.5b",
+      "model_type": "qwen2 1B Q4_K - Medium",
+      "backend": "CPU",
+      "threads": 6,
+      "test": "tg64",
+      "kind": "generation",
+      "n_prompt": 0,
+      "n_gen": 64,
+      "repetitions": 5,
+      "tokens_per_s_mean": 22.46,
+      "tokens_per_s_stddev": 0.03,
+      "samples_ts": [
+        22.484,
+        22.467,
+        22.415,
+        22.475,
+        22.474
+      ],
+      "build_commit": "9c003a97a"
+    },
+    {
+      "model": "qwen2.5-0.5b",
+      "model_type": "qwen2 1B Q4_K - Medium",
+      "backend": "CPU",
+      "threads": 8,
+      "test": "tg64",
+      "kind": "generation",
+      "n_prompt": 0,
+      "n_gen": 64,
+      "repetitions": 5,
+      "tokens_per_s_mean": 26.7,
+      "tokens_per_s_stddev": 0.28,
+      "samples_ts": [
+        26.842,
+        26.313,
+        26.816,
+        26.531,
+        27.015
+      ],
+      "build_commit": "9c003a97a"
+    }
+  ],
+  "thermal": {
+    "samples": 89,
+    "k10temp_c_min": 67.5,
+    "k10temp_c_max": 79.125,
+    "cpu_mhz_mean_of_cores_min": 2092,
+    "cpu_mhz_mean_of_cores_max": 2092
+  },
+  "other_processes": {
+    "snapshots": 47,
+    "snapshots_with_other_process_over_5pct": 0,
+    "peak_cpu_pct_by_command": {
+      "baloo_file": 3.5,
+      "usb-storage": 1.5,
+      "systemd-logind": 1.0,
+      "plasmashell": 1.0,
+      "agetty": 1.0,
+      "bash": 1.0
+    }
+  }
+}
