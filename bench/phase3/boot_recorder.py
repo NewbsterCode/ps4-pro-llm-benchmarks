@@ -49,7 +49,9 @@ from p2common import (Remote, Rows, Tunnel, flatten_stream, health_ok, http_json
                       sha256_file, ssh_base, stream_chat, utc_now)
 from phase2_scoring import score_case  # noqa: E402
 
-RECORDER_VERSION = "phase3-boot-recorder-1.0.1"
+RECORDER_VERSION = "phase3-boot-recorder-1.0.2"
+# 1.0.2 (before Run C): a per-boot graphics-reservation check (--vram-mib) in the capture; preflight accepts
+# either known reservation (1024 or 256 MiB) for the boot it shuts down. Measurement path unchanged.
 # 1.0.1 (before Run B): root-disk identity resolved from the mounted / to its parent disk (preflight and capture);
 # expected boot mode check (--mode graphical|headless); the Run A supplementary journal capture built in;
 # a power-light-off mark with a 60 s countdown; a post-DONE operator report. Probes, polling, requests,
@@ -70,6 +72,14 @@ CONSOLE_FILES = [             # baseline digests (BASELINE-KDE-2026-12-05.md) pl
 CLONE = {"label": "psxitarch", "fstype": "ext4", "tran": "usb", "model": "ST9500325AS", "size": 500107862016}
 ROOT_DISK_CMD = "findmnt -no SOURCE /; lsblk -J -b -o NAME,PKNAME,MODEL,TRAN,SIZE,LABEL,FSTYPE,TYPE,SERIAL,UUID"
 OFF_WAIT_S = 60
+KNOWN_VRAM_MIB = (1024, 256)
+RESERVATION_CMD = (
+    "cat /sys/class/drm/card0/device/mem_info_vram_total /sys/class/drm/card0/device/mem_info_vis_vram_total "
+    "/sys/class/drm/card0/device/mem_info_gtt_total; grep MemTotal /proc/meminfo; "
+    "sudo -n cat /sys/module/amdgpu/parameters/vramlimit /sys/module/amdgpu/parameters/vis_vramlimit "
+    "/sys/module/amdgpu/parameters/gttsize; cat /proc/cmdline; "
+    "journalctl -b -k --no-pager -o cat | grep -E "
+    "'VRAM: [0-9]+M 0x|Detected VRAM RAM=|of VRAM memory ready|of GTT memory ready|^Memory: [0-9]+K/|BIOS-e820: .mem 0x0000000100000000'")
 UNITS = ["systemd-journald.service", "NetworkManager.service", "network-online.target", "sshd.service",
          "ps4-llm.service", "ps4-ready.service", "multi-user.target", "sddm.service", "graphical.target",
          "systemd-timesyncd.service", "time-sync.target"]
@@ -174,6 +184,46 @@ def verify_mode(text, mode):
         })
     return {"ok": all(checks.values()), "mode": mode, "checks": checks, "gui_processes": gui_procs,
             "default_target": lines[0] if lines else None}
+
+
+def verify_reservation(text, expect_mib):
+    """Check the active graphics reservation from sysfs and the kernel log. Pure function, tested offline.
+    Output of RESERVATION_CMD: vram, vis_vram, gtt (bytes); MemTotal line; amdgpu vramlimit, vis_vramlimit,
+    gttsize; /proc/cmdline; then the matching kernel-log lines."""
+    lines = text.strip().splitlines()
+    out = {"ok": False, "expect_mib": expect_mib, "reasons": []}
+    try:
+        vram, vis, gtt = (int(x) for x in lines[:3])
+        memtotal_kb = int(lines[3].split()[1])
+        vramlimit, vis_vramlimit, gttsize = (x.strip() for x in lines[4:7])
+        cmdline = lines[7]
+    except (ValueError, IndexError) as e:
+        out["reasons"].append(f"unparseable: {type(e).__name__}")
+        return out
+    klog = "\n".join(lines[8:])
+    m_vram = re.search(r"VRAM: (\d+)M 0x", klog)
+    m_det = re.search(r"Detected VRAM RAM=(\d+)M", klog)
+    m_e820 = re.search(r"BIOS-e820: \[mem 0x0000000100000000-0x([0-9a-f]+)\]\s+(.+)", klog)
+    out.update(vram_total_mib=vram // (1 << 20), vis_vram_total_mib=vis // (1 << 20), gtt_total_mib=gtt // (1 << 20),
+               mem_total_kb=memtotal_kb, amdgpu_vramlimit=vramlimit, amdgpu_vis_vramlimit=vis_vramlimit,
+               amdgpu_gttsize=gttsize, cmdline=cmdline,
+               kernel_vram_mib=int(m_vram.group(1)) if m_vram else None,
+               kernel_detected_vram_mib=int(m_det.group(1)) if m_det else None,
+               e820_block_at_4gib=None if not m_e820 else {"end": "0x" + m_e820.group(1), "type": m_e820.group(2).strip(),
+                                                           "mib": (int(m_e820.group(1), 16) + 1 - (1 << 32)) // (1 << 20)},
+               kernel_lines=klog.splitlines())
+    if out["vram_total_mib"] != expect_mib:
+        out["reasons"].append(f"sysfs mem_info_vram_total {out['vram_total_mib']} MiB, expected {expect_mib}")
+    if out["kernel_vram_mib"] != expect_mib:
+        out["reasons"].append(f"kernel 'VRAM:' line {out['kernel_vram_mib']} MiB, expected {expect_mib}")
+    if out["kernel_detected_vram_mib"] != expect_mib:
+        out["reasons"].append(f"kernel 'Detected VRAM RAM=' {out['kernel_detected_vram_mib']} MiB, expected {expect_mib}")
+    if vramlimit not in ("-1", "0"):  # <= 0 means no driver-side VRAM limit; this kernel's default is -1
+        out["reasons"].append(f"amdgpu vramlimit is {vramlimit!r}: a driver-side VRAM limit is set")
+    if "vram" in cmdline.lower():
+        out["reasons"].append("kernel cmdline sets a vram option")
+    out["ok"] = not out["reasons"]
+    return out
 
 
 def host_of(cfg):
@@ -427,6 +477,7 @@ class Recorder:
             "server_version": f"{self.cfg['remote_server_bin']} --version 2>&1 | head -1",
             "root_disk": ROOT_DISK_CMD,
             "boot_mode": MODE_CMD,
+            "reservation": RESERVATION_CMD,
             # formerly the Run A supplementary capture (deviation 3), now built in:
             "kernel_first_messages": "journalctl -b -k -o short-monotonic --no-pager | head -2",
             "network_dhcp": "journalctl -b -u NetworkManager -o short-monotonic --no-pager | grep -E 'eth0|dhcp4|carrier' | head -25",
@@ -449,8 +500,10 @@ class Recorder:
         exp = self.cfg["models"][MODEL]["sha256"]
         disk = verify_root_disk(cap["root_disk"])
         mode = verify_mode(cap["boot_mode"], self.a.mode)
-        self.row("identity_check", ns(), root_disk=disk, boot_mode=mode)
+        resv = verify_reservation(cap["reservation"], self.a.vram_mib)
+        self.row("identity_check", ns(), root_disk=disk, boot_mode=mode, reservation=resv)
         self.row("capture_done", ns(), model_sha256_match=exp in cap["model_sha256"], root_disk_ok=disk["ok"], boot_mode_ok=mode["ok"],
+                 reservation_ok=resv["ok"], vram_mib_expected=self.a.vram_mib, mem_total_kb=resv.get("mem_total_kb"),
                  vram_total_bytes=cap["graphics_reservation"].split()[0] if cap["graphics_reservation"].split() else None)
 
     def run(self):
@@ -461,7 +514,7 @@ class Recorder:
                    client_case=CLIENT_ID, polling=dict(tcp22_s=TCP_POLL_S, tcp22_timeout_s=TCP_TIMEOUT_S, ssh_s=SSH_POLL_S,
                    ssh_connect_timeout_s=SSH_CONNECT_TIMEOUT_S, health_s=HEALTH_POLL_S),
                    stage_limit_s=STAGE_LIMIT_S, memory_point_boottime_s=MEM_POINT_BOOTTIME_S, operator_note=self.a.note,
-                   expected_mode=self.a.mode, off_wait_s=OFF_WAIT_S)
+                   expected_mode=self.a.mode, off_wait_s=OFF_WAIT_S, expected_vram_mib=self.a.vram_mib)
         (self.dir / "environment.json").write_text(json.dumps(env, indent=1), encoding="utf-8")
         self.marks()
         try:
@@ -530,9 +583,11 @@ def cmd_preflight(a, quiet=False):
         res = {k: r.run(c).strip() for k, c in PREFLIGHT.items()}
     finally:
         r.close()
+    vram_now = int(res["vram_total_bytes"]) // (1 << 20) if res["vram_total_bytes"].isdigit() else None
     checks = {
         "root / resolves to the clone: psxitarch ext4 on ST9500325AS, usb, 500107862016 B": verify_root_disk(res["root_disk"])["ok"],
-        "graphics reservation 1024 MiB": res["vram_total_bytes"] == str(1024 * 1024 * 1024),
+        f"running boot's graphics reservation is a known configuration {KNOWN_VRAM_MIB} MiB (now {vram_now} MiB)":
+            vram_now in KNOWN_VRAM_MIB,
         f"default target {MODE_TARGET[a.mode]}": res["default_target"] == MODE_TARGET[a.mode],
         "sddm enabled": res["sddm_enabled"] == "enabled",
         "autologin abc/plasma": "User=abc" in res["autologin"] and "Session=plasma" in res["autologin"],
@@ -587,6 +642,8 @@ if __name__ == "__main__":
     ap.add_argument("--note", help="free-text operator note stored with the attempt")
     ap.add_argument("--mode", choices=["graphical", "headless"], required=True,
                     help="expected boot mode: graphical (Run A) or headless (Run B); checked in preflight and capture")
+    ap.add_argument("--vram-mib", type=int, choices=KNOWN_VRAM_MIB, default=1024,
+                    help="expected graphics reservation of the recorded boot (Run A/B 1024, Run C 256); checked in the capture")
     ap.add_argument("--expect-hashes", help="JSON {path: sha256} the console files must still match")
     a = ap.parse_args()
     if a.command in ("record", "smoke"):

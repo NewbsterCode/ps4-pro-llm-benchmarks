@@ -1,4 +1,4 @@
-"""Offline tests for boot_recorder 1.0.1's root-disk and boot-mode checks (standard library only).
+"""Offline tests for boot_recorder's root-disk, boot-mode (1.0.1) and graphics-reservation (1.0.2) checks (standard library only).
 
     python bench/phase3/test_identity.py
 
@@ -14,7 +14,7 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from boot_recorder import verify_mode, verify_root_disk  # noqa: E402
+from boot_recorder import verify_mode, verify_reservation, verify_root_disk  # noqa: E402
 
 LIVE = (HERE / "fixtures/root-disk-clone-as-sdb.txt").read_text(encoding="utf-8")
 SRC, JS = LIVE.strip().split("\n", 1)
@@ -94,6 +94,31 @@ def main():
                                   ("headless boot with ps4-llm failed rejected",
                                    headless.replace("ps4-llm.service active", "ps4-llm.service failed"), "headless", False)]:
         r = verify_mode(txt, mode)
+        results.append((name, r["ok"] == want, r))
+
+    # graphics-reservation checks (recorder 1.0.2). The 1024 fixture is the console's real RESERVATION_CMD output
+    # (2026-12-06, Run B attempt 4 boot); the 256 case is synthesized from it by changing only the reservation figures.
+    r1024 = (HERE / "fixtures/reservation-1024-live.txt").read_text(encoding="utf-8")
+    lines = r1024.splitlines()
+    to256 = lines[:]
+    to256[0] = to256[1] = str(256 << 20)
+    to256 = ("\n".join(to256)
+             .replace("VRAM: 1024M 0x0000000F00000000 - 0x0000000F3FFFFFFF (1024M used)",
+                      "VRAM: 256M 0x0000000F00000000 - 0x0000000F0FFFFFFF (256M used)")
+             .replace("Detected VRAM RAM=1024M, BAR=1024M", "Detected VRAM RAM=256M, BAR=256M")
+             .replace("1024M of VRAM memory ready", "256M of VRAM memory ready"))
+    mixed = r1024.replace(str(1 << 30), str(256 << 20), 2)  # sysfs says 256, kernel log says 1024
+    limited = "\n".join(lines[:4] + ["256"] + lines[5:])  # a driver-side vramlimit of 256
+    cmd_vram = "\n".join(lines[:7] + [lines[7] + " amdgpu.vramlimit=256"] + lines[8:])
+    for name, txt, mib, want in [("live 1024 boot accepted as 1024", r1024, 1024, True),
+                                 ("live 1024 boot rejected as 256", r1024, 256, False),
+                                 ("256 boot accepted as 256", to256, 256, True),
+                                 ("256 boot rejected as 1024", to256, 1024, False),
+                                 ("sysfs 256 but kernel log 1024 rejected", mixed, 256, False),
+                                 ("driver-side vramlimit rejected", limited, 1024, False),
+                                 ("vram option on kernel cmdline rejected", cmd_vram, 1024, False),
+                                 ("unparseable reservation output rejected", "garbage", 256, False)]:
+        r = verify_reservation(txt, mib)
         results.append((name, r["ok"] == want, r))
 
     bad = 0

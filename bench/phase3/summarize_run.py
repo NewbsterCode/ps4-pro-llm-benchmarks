@@ -102,6 +102,14 @@ def attempt_row(d):
     row["model_sha256_match"] = cd.get("model_sha256_match")
     row["root_disk_ok"] = cd.get("root_disk_ok")
     row["boot_mode_ok"] = cd.get("boot_mode_ok")
+    # added before Run C (1.0.2 fields). MemTotal comes from the memory-point row, so it exists for Runs A and B too.
+    row["mem_total_mib"] = round(mp["meminfo_kb"]["MemTotal"] / 1024, 1) if mp.get("meminfo_kb", {}).get("MemTotal") else None
+    row["reservation_ok"] = cd.get("reservation_ok")
+    row["vram_mib_expected"] = cd.get("vram_mib_expected")
+    resv = by.get("identity_check", {}).get("reservation") or {}
+    row["kernel_vram_mib"] = resv.get("kernel_vram_mib")
+    row["gtt_total_mib"] = resv.get("gtt_total_mib")
+    row["e820_block_at_4gib"] = resv.get("e820_block_at_4gib")
     if cap.exists():
         c = json.loads(cap.read_text(encoding="utf-8"))
         row["failed_units"] = [x for x in c.get("failed_units", "").splitlines() if x.strip()]
