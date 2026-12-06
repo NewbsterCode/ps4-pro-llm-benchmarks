@@ -1,0 +1,17 @@
+# Phase 3 console-side readiness probe (Run A and Run B use this file unchanged).
+# Polls the server's /health on loopback every 100 ms from boot and writes one JSON record per boot.
+# Type=simple, so multi-user.target and graphical.target never wait for it.
+[Unit]
+Description=Phase 3 readiness probe for ps4-llm.service
+After=local-fs.target
+
+[Service]
+Type=simple
+User=abc
+Group=abc
+WorkingDirectory=/home/abc/.ps4-phase3
+ExecStart=/usr/bin/python3 -I /home/abc/.ps4-phase3/ps4_ready_probe.py
+Restart=no
+
+[Install]
+WantedBy=multi-user.target
