@@ -1,0 +1,306 @@
+{
+ "run": "A",
+ "attempts": 3,
+ "successful": 3,
+ "rows": [
+  {
+   "attempt": 1,
+   "dir": "run-A-attempt-01",
+   "success": true,
+   "failed_stage": null,
+   "tcp22_first_accept_s": 31.84,
+   "ssh_first_auth_s": 39.91,
+   "tunnel_listening_s": 43.63,
+   "health_first_http_response_s": 43.63,
+   "health_first_ok_s": 43.63,
+   "warmup_complete_s": 61.13,
+   "client_first_response_s": 64.92,
+   "first_correct_client_response_s": 64.92,
+   "memory_point_s": 292.45,
+   "manual_power_to_handoff_s": 708.64,
+   "derived_kernel_clock_zero_s": -7.58,
+   "ssh_polls": 1,
+   "health_polls": 1,
+   "tunnel_setup_ms": 515.2,
+   "persistent_shell_setup_ms": 392.1,
+   "client_first_exact": true,
+   "client_first_content": "{\"item\": \"lamps\", \"quantity\": 4, \"action\": \"return\"}",
+   "client_retry_exact": null,
+   "mem_available_mib_at_memory_point": 5693.8,
+   "memory_point_boottime_s": 300.05,
+   "probe_first_ok_boottime_s": 47.445,
+   "probe_start_boottime_s": 46.932,
+   "probe_mem_available_mib_at_first_ok": 6351.3,
+   "derived_probe_first_ok_from_t0_s": 39.86,
+   "first_kernel_message_monotonic_s": 21.493467,
+   "t0_to_first_kernel_message_s": 13.91,
+   "tcp22_first_accept_from_kernel_s": 17.93,
+   "ssh_first_auth_from_kernel_s": 26.0,
+   "tunnel_listening_from_kernel_s": 29.72,
+   "health_first_http_response_from_kernel_s": 29.72,
+   "health_first_ok_from_kernel_s": 29.72,
+   "warmup_complete_from_kernel_s": 47.22,
+   "client_first_response_from_kernel_s": 51.01,
+   "first_correct_client_response_from_kernel_s": 51.01,
+   "memory_point_from_kernel_s": null,
+   "probe_first_ok_from_kernel_s": 25.95,
+   "vram_total_mib": 1024
+  },
+  {
+   "attempt": 2,
+   "dir": "run-A-attempt-02",
+   "success": true,
+   "failed_stage": null,
+   "tcp22_first_accept_s": 42.65,
+   "ssh_first_auth_s": 51.32,
+   "tunnel_listening_s": 54.99,
+   "health_first_http_response_s": 55.0,
+   "health_first_ok_s": 55.0,
+   "warmup_complete_s": 72.82,
+   "client_first_response_s": 76.73,
+   "first_correct_client_response_s": 76.73,
+   "memory_point_s": 303.97,
+   "manual_power_to_handoff_s": 430.76,
+   "derived_kernel_clock_zero_s": 3.92,
+   "ssh_polls": 1,
+   "health_polls": 1,
+   "tunnel_setup_ms": 512.5,
+   "persistent_shell_setup_ms": 315.9,
+   "client_first_exact": true,
+   "client_first_content": "{\"item\": \"lamps\", \"quantity\": 4, \"action\": \"return\"}",
+   "client_retry_exact": null,
+   "mem_available_mib_at_memory_point": 5696.3,
+   "memory_point_boottime_s": 300.06,
+   "probe_first_ok_boottime_s": 47.369,
+   "probe_start_boottime_s": 46.915,
+   "probe_mem_available_mib_at_first_ok": 6343.5,
+   "derived_probe_first_ok_from_t0_s": 51.29,
+   "first_kernel_message_monotonic_s": 21.554462,
+   "t0_to_first_kernel_message_s": 25.48,
+   "tcp22_first_accept_from_kernel_s": 17.17,
+   "ssh_first_auth_from_kernel_s": 25.84,
+   "tunnel_listening_from_kernel_s": 29.51,
+   "health_first_http_response_from_kernel_s": 29.52,
+   "health_first_ok_from_kernel_s": 29.52,
+   "warmup_complete_from_kernel_s": 47.34,
+   "client_first_response_from_kernel_s": 51.25,
+   "first_correct_client_response_from_kernel_s": 51.25,
+   "memory_point_from_kernel_s": null,
+   "probe_first_ok_from_kernel_s": 25.81,
+   "vram_total_mib": 1024
+  },
+  {
+   "attempt": 3,
+   "dir": "run-A-attempt-03",
+   "success": true,
+   "failed_stage": null,
+   "tcp22_first_accept_s": 48.48,
+   "ssh_first_auth_s": 57.72,
+   "tunnel_listening_s": 61.63,
+   "health_first_http_response_s": 61.64,
+   "health_first_ok_s": 61.64,
+   "warmup_complete_s": 79.1,
+   "client_first_response_s": 82.39,
+   "first_correct_client_response_s": 82.39,
+   "memory_point_s": 312.77,
+   "manual_power_to_handoff_s": 132.16,
+   "derived_kernel_clock_zero_s": 12.73,
+   "ssh_polls": 1,
+   "health_polls": 1,
+   "tunnel_setup_ms": 510.0,
+   "persistent_shell_setup_ms": 446.1,
+   "client_first_exact": true,
+   "client_first_content": "{\"item\": \"lamps\", \"quantity\": 4, \"action\": \"return\"}",
+   "client_retry_exact": null,
+   "mem_available_mib_at_memory_point": 5702.9,
+   "memory_point_boottime_s": 300.07,
+   "probe_first_ok_boottime_s": 44.774,
+   "probe_start_boottime_s": 36.303,
+   "probe_mem_available_mib_at_first_ok": 6350.2,
+   "derived_probe_first_ok_from_t0_s": 57.5,
+   "first_kernel_message_monotonic_s": 19.438603,
+   "t0_to_first_kernel_message_s": 32.17,
+   "tcp22_first_accept_from_kernel_s": 16.31,
+   "ssh_first_auth_from_kernel_s": 25.55,
+   "tunnel_listening_from_kernel_s": 29.46,
+   "health_first_http_response_from_kernel_s": 29.47,
+   "health_first_ok_from_kernel_s": 29.47,
+   "warmup_complete_from_kernel_s": 46.93,
+   "client_first_response_from_kernel_s": 50.22,
+   "first_correct_client_response_from_kernel_s": 50.22,
+   "memory_point_from_kernel_s": null,
+   "probe_first_ok_from_kernel_s": 25.34,
+   "vram_total_mib": 1024
+  }
+ ],
+ "successful_median_range": {
+  "tcp22_first_accept_s": {
+   "n": 3,
+   "median": 42.65,
+   "min": 31.84,
+   "max": 48.48
+  },
+  "ssh_first_auth_s": {
+   "n": 3,
+   "median": 51.32,
+   "min": 39.91,
+   "max": 57.72
+  },
+  "tunnel_listening_s": {
+   "n": 3,
+   "median": 54.99,
+   "min": 43.63,
+   "max": 61.63
+  },
+  "health_first_http_response_s": {
+   "n": 3,
+   "median": 55.0,
+   "min": 43.63,
+   "max": 61.64
+  },
+  "health_first_ok_s": {
+   "n": 3,
+   "median": 55.0,
+   "min": 43.63,
+   "max": 61.64
+  },
+  "warmup_complete_s": {
+   "n": 3,
+   "median": 72.82,
+   "min": 61.13,
+   "max": 79.1
+  },
+  "client_first_response_s": {
+   "n": 3,
+   "median": 76.73,
+   "min": 64.92,
+   "max": 82.39
+  },
+  "first_correct_client_response_s": {
+   "n": 3,
+   "median": 76.73,
+   "min": 64.92,
+   "max": 82.39
+  },
+  "memory_point_s": {
+   "n": 3,
+   "median": 303.97,
+   "min": 292.45,
+   "max": 312.77
+  },
+  "manual_power_to_handoff_s": {
+   "n": 3,
+   "median": 430.76,
+   "min": 132.16,
+   "max": 708.64
+  },
+  "derived_kernel_clock_zero_s": {
+   "n": 3,
+   "median": 3.92,
+   "min": -7.58,
+   "max": 12.73
+  },
+  "mem_available_mib_at_memory_point": {
+   "n": 3,
+   "median": 5696.3,
+   "min": 5693.8,
+   "max": 5702.9
+  },
+  "memory_point_boottime_s": {
+   "n": 3,
+   "median": 300.06,
+   "min": 300.05,
+   "max": 300.07
+  },
+  "probe_first_ok_boottime_s": {
+   "n": 3,
+   "median": 47.37,
+   "min": 44.774,
+   "max": 47.445
+  },
+  "probe_start_boottime_s": {
+   "n": 3,
+   "median": 46.91,
+   "min": 36.303,
+   "max": 46.932
+  },
+  "derived_probe_first_ok_from_t0_s": {
+   "n": 3,
+   "median": 51.29,
+   "min": 39.86,
+   "max": 57.5
+  },
+  "first_kernel_message_monotonic_s": {
+   "n": 3,
+   "median": 21.49,
+   "min": 19.438603,
+   "max": 21.554462
+  },
+  "t0_to_first_kernel_message_s": {
+   "n": 3,
+   "median": 25.48,
+   "min": 13.91,
+   "max": 32.17
+  },
+  "tcp22_first_accept_from_kernel_s": {
+   "n": 3,
+   "median": 17.17,
+   "min": 16.31,
+   "max": 17.93
+  },
+  "ssh_first_auth_from_kernel_s": {
+   "n": 3,
+   "median": 25.84,
+   "min": 25.55,
+   "max": 26.0
+  },
+  "tunnel_listening_from_kernel_s": {
+   "n": 3,
+   "median": 29.51,
+   "min": 29.46,
+   "max": 29.72
+  },
+  "health_first_http_response_from_kernel_s": {
+   "n": 3,
+   "median": 29.52,
+   "min": 29.47,
+   "max": 29.72
+  },
+  "health_first_ok_from_kernel_s": {
+   "n": 3,
+   "median": 29.52,
+   "min": 29.47,
+   "max": 29.72
+  },
+  "warmup_complete_from_kernel_s": {
+   "n": 3,
+   "median": 47.22,
+   "min": 46.93,
+   "max": 47.34
+  },
+  "client_first_response_from_kernel_s": {
+   "n": 3,
+   "median": 51.01,
+   "min": 50.22,
+   "max": 51.25
+  },
+  "first_correct_client_response_from_kernel_s": {
+   "n": 3,
+   "median": 51.01,
+   "min": 50.22,
+   "max": 51.25
+  },
+  "probe_first_ok_from_kernel_s": {
+   "n": 3,
+   "median": 25.81,
+   "min": 25.34,
+   "max": 25.95
+  },
+  "vram_total_mib": {
+   "n": 3,
+   "median": 1024,
+   "min": 1024,
+   "max": 1024
+  }
+ }
+}

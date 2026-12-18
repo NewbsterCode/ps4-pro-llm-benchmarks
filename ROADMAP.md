@@ -5,7 +5,7 @@
 | 0: evidence and workspace | **done** | Recover the 2026-11-26 console evidence, verify models, build and configuration, build the [evidence map](docs/evidence-map.md) |
 | 1: CPU baseline release | **done (v1.0.0)** | Thread scaling, 30-minute sustained service, BotBrain application-deadline case study, runnable CPU benchmark, validation re-run |
 | 2: latency and structured output | **done (v1.1.0)** | Time to first visible token (cold process, loaded fresh, loaded cached prefix) at 128 / 512 / 2,048 tokens; a public structured-extraction benchmark with an answer key ([protocol](docs/phase2-protocol.md), [results](results/phase2/README.md)) |
-| 3: operations | planned | Boot recovery, service readiness, headless operation, wall power |
+| 3: operations | **done (v1.2.0)** | Boot recovery, service readiness, headless operation ([protocol](docs/phase3-protocol.md), [results](results/phase3/README.md)) |
 | 4: GPU | planned | Vulkan on a cloned USB install; verified GPU offload before any CPU/GPU comparison |
 
 ## Phase 2: time to first token, and a public structured-output benchmark (done, v1.1.0)
@@ -24,12 +24,21 @@ The original plan follows.
   - the inputs, expected outputs and scoring script;
   - latency and correctness reported separately.
 
-## Phase 3: boot, readiness, headless operation, power
+## Phase 3: boot recovery, service readiness, headless operation (done, v1.2.0)
 
-- **Boot recovery:** the time and steps from a cold power-on to a running Linux system, given that this console needs a manual Linux launch after a cold boot.
-- **Service readiness:** time from boot to a healthy `llama-server` and a completed warm-up request.
-- **Headless operation:** running without a display or keyboard attached, and what still needs a person.
-- **Wall power:** at idle and under sustained load, where measuring equipment allows.
+Delivered as three runs recorded with a boot recorder; see the [protocol](docs/phase3-protocol.md)
+and [results](results/phase3/README.md).
+
+- **Boot recovery:** the console has no standalone cold-boot path to Linux on our unit — a manual
+  launch is always required. Phase 3 times the automatic sequence after that handoff.
+- **Service readiness:** from the handoff, SSH login in under a minute and the first correct model
+  answer in 77–84 s, depending on configuration.
+- **Headless operation:** confirmed on `multi-user.target` with no display attached (Runs B and C);
+  the readiness path needs no person after the handoff.
+- **Graphics reservation:** 256 MiB (Run C) still boots and serves, freeing the most RAM for the
+  model.
+
+Wall-power measurement was dropped from scope.
 
 ## Phase 4: Vulkan on a cloned USB install
 
