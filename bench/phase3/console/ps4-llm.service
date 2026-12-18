@@ -7,10 +7,10 @@ After=local-fs.target
 
 [Service]
 Type=simple
-User=abc
-Group=abc
-WorkingDirectory=/home/abc/.ps4-phase3
-ExecStart=/home/abc/llm/llama.cpp/build/bin/llama-server -m /home/abc/llm/models/qwen2.5-1.5b-instruct-q4_k_m.gguf -t 8 -c 4096 -np 1 --host 127.0.0.1 --port 18080
+User=ps4
+Group=ps4
+WorkingDirectory=/home/ps4/.ps4-phase3
+ExecStart=/home/ps4/llm/llama.cpp/build/bin/llama-server -m /home/ps4/llm/models/qwen2.5-1.5b-instruct-q4_k_m.gguf -t 8 -c 4096 -np 1 --host 127.0.0.1 --port 18080
 # A failure must stay visible in the timing rows, so systemd does not restart the server.
 Restart=no
 StandardOutput=journal

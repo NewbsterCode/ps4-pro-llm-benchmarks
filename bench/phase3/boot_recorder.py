@@ -455,7 +455,7 @@ class Recorder:
                                     "/sys/class/drm/card0/device/mem_info_vram_used /sys/class/drm/card0/device/mem_info_gtt_total "
                                     "/sys/class/drm/card0/device/mem_info_gtt_used",
             "startup_mode": "systemctl get-default; systemctl is-enabled sddm ps4-llm ps4-ready; systemctl is-active sddm ps4-llm; "
-                            "loginctl list-sessions --no-legend; loginctl show-session $(loginctl list-sessions --no-legend | awk '$3==\"abc\" && $7==\"tty1\"{print $1}' | head -1) -p Type -p Service -p Desktop 2>/dev/null",
+                            "loginctl list-sessions --no-legend; loginctl show-session $(loginctl list-sessions --no-legend | awk '$3==\"ps4\" && $7==\"tty1\"{print $1}' | head -1) -p Type -p Service -p Desktop 2>/dev/null",
             "unit_timestamps_monotonic_us": f"for u in {units}; do echo \"$u $(systemctl show -p ActiveEnterTimestampMonotonic --value $u) $(systemctl show -p InactiveExitTimestampMonotonic --value $u)\"; done",
             "systemd_analyze": "systemd-analyze 2>&1; systemd-analyze blame --no-pager 2>&1 | head -25",
             "service_journal_monotonic": "journalctl -b -u ps4-llm -u ps4-ready -o short-monotonic --no-pager 2>&1 | tail -60",
@@ -590,14 +590,14 @@ def cmd_preflight(a, quiet=False):
             vram_now in KNOWN_VRAM_MIB,
         f"default target {MODE_TARGET[a.mode]}": res["default_target"] == MODE_TARGET[a.mode],
         "sddm enabled": res["sddm_enabled"] == "enabled",
-        "autologin abc/plasma": "User=abc" in res["autologin"] and "Session=plasma" in res["autologin"],
+        "autologin ps4/plasma": "User=ps4" in res["autologin"] and "Session=plasma" in res["autologin"],
         "ps4-llm and ps4-ready enabled": res["service_enabled"].split() == ["enabled", "enabled"],
     }
     warn = {}
     if a.expect_hashes:
         exp = json.loads(pathlib.Path(a.expect_hashes).read_text(encoding="utf-8"))
         got = {ln.split()[1]: ln.split()[0] for ln in res["config_sha256"].splitlines() if len(ln.split()) == 2}
-        home = "/home/abc/"
+        home = "/home/ps4/"
         for f, h in exp.items():
             same = got.get(f.replace("~/", home)) == h
             if f.startswith("~/.config/"):  # KDE rewrites its own user config (Run A deviation 5): recorded, not gating
