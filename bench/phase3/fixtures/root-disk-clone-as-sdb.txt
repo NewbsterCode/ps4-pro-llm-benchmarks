@@ -1,0 +1,261 @@
+/dev/sdb2
+{
+   "blockdevices": [
+      {
+         "name": "sda",
+         "pkname": null,
+         "model": "ST2000LX001-1RG174",
+         "tran": "sata",
+         "size": 2000398934016,
+         "label": null,
+         "fstype": null,
+         "type": "disk",
+         "serial": "REDACTED",
+         "uuid": null,
+         "children": [
+            {
+               "name": "sda1",
+               "pkname": "sda",
+               "model": null,
+               "tran": null,
+               "size": 536870912,
+               "label": null,
+               "fstype": null,
+               "type": "part",
+               "serial": null,
+               "uuid": null
+            },
+            {
+               "name": "sda3",
+               "pkname": "sda",
+               "model": null,
+               "tran": null,
+               "size": 1073741824,
+               "label": null,
+               "fstype": null,
+               "type": "part",
+               "serial": null,
+               "uuid": null
+            },
+            {
+               "name": "sda5",
+               "pkname": "sda",
+               "model": null,
+               "tran": null,
+               "size": 16777216,
+               "label": null,
+               "fstype": null,
+               "type": "part",
+               "serial": null,
+               "uuid": null
+            },
+            {
+               "name": "sda7",
+               "pkname": "sda",
+               "model": null,
+               "tran": null,
+               "size": 134217728,
+               "label": null,
+               "fstype": null,
+               "type": "part",
+               "serial": null,
+               "uuid": null
+            },
+            {
+               "name": "sda9",
+               "pkname": "sda",
+               "model": null,
+               "tran": null,
+               "size": 1073741824,
+               "label": null,
+               "fstype": null,
+               "type": "part",
+               "serial": null,
+               "uuid": null
+            },
+            {
+               "name": "sda10",
+               "pkname": "sda",
+               "model": null,
+               "tran": null,
+               "size": 1073741824,
+               "label": null,
+               "fstype": null,
+               "type": "part",
+               "serial": null,
+               "uuid": null
+            },
+            {
+               "name": "sda11",
+               "pkname": "sda",
+               "model": null,
+               "tran": null,
+               "size": 1073741824,
+               "label": null,
+               "fstype": null,
+               "type": "part",
+               "serial": null,
+               "uuid": null
+            },
+            {
+               "name": "sda12",
+               "pkname": "sda",
+               "model": null,
+               "tran": null,
+               "size": 1073741824,
+               "label": null,
+               "fstype": null,
+               "type": "part",
+               "serial": null,
+               "uuid": null
+            },
+            {
+               "name": "sda13",
+               "pkname": "sda",
+               "model": null,
+               "tran": null,
+               "size": 8589934592,
+               "label": null,
+               "fstype": null,
+               "type": "part",
+               "serial": null,
+               "uuid": null
+            },
+            {
+               "name": "sda17",
+               "pkname": "sda",
+               "model": null,
+               "tran": null,
+               "size": 1073741824,
+               "label": null,
+               "fstype": null,
+               "type": "part",
+               "serial": null,
+               "uuid": null
+            },
+            {
+               "name": "sda19",
+               "pkname": "sda",
+               "model": null,
+               "tran": null,
+               "size": 8589934592,
+               "label": null,
+               "fstype": null,
+               "type": "part",
+               "serial": null,
+               "uuid": null
+            },
+            {
+               "name": "sda25",
+               "pkname": "sda",
+               "model": null,
+               "tran": null,
+               "size": 6442450944,
+               "label": null,
+               "fstype": null,
+               "type": "part",
+               "serial": null,
+               "uuid": null
+            },
+            {
+               "name": "sda27",
+               "pkname": "sda",
+               "model": null,
+               "tran": null,
+               "size": 1951391547392,
+               "label": null,
+               "fstype": null,
+               "type": "part",
+               "serial": null,
+               "uuid": null
+            },
+            {
+               "name": "sda29",
+               "pkname": "sda",
+               "model": null,
+               "tran": null,
+               "size": 1073741824,
+               "label": null,
+               "fstype": null,
+               "type": "part",
+               "serial": null,
+               "uuid": null
+            },
+            {
+               "name": "sda31",
+               "pkname": "sda",
+               "model": null,
+               "tran": null,
+               "size": 17179869184,
+               "label": null,
+               "fstype": null,
+               "type": "part",
+               "serial": null,
+               "uuid": null
+            }
+         ]
+      },
+      {
+         "name": "sdb",
+         "pkname": null,
+         "model": "ST9500325AS",
+         "tran": "usb",
+         "size": 500107862016,
+         "label": null,
+         "fstype": null,
+         "type": "disk",
+         "serial": "REDACTED",
+         "uuid": null,
+         "children": [
+            {
+               "name": "sdb1",
+               "pkname": "sdb",
+               "model": null,
+               "tran": null,
+               "size": 536870912,
+               "label": null,
+               "fstype": "vfat",
+               "type": "part",
+               "serial": null,
+               "uuid": "00000000-0000-0000-0000-000000000000"
+            },
+            {
+               "name": "sdb2",
+               "pkname": "sdb",
+               "model": null,
+               "tran": null,
+               "size": 62684921856,
+               "label": "psxitarch",
+               "fstype": "ext4",
+               "type": "part",
+               "serial": null,
+               "uuid": "00000000-0000-0000-0000-000000000000"
+            }
+         ]
+      },
+      {
+         "name": "sr0",
+         "pkname": null,
+         "model": "SONY PS-SYSTEM 420R",
+         "tran": "sata",
+         "size": 1073741312,
+         "label": null,
+         "fstype": null,
+         "type": "rom",
+         "serial": "REDACTED",
+         "uuid": null
+      },
+      {
+         "name": "zram0",
+         "pkname": null,
+         "model": null,
+         "tran": null,
+         "size": 0,
+         "label": null,
+         "fstype": null,
+         "type": "disk",
+         "serial": null,
+         "uuid": null
+      }
+   ]
+}

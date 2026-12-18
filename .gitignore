@@ -3,3 +3,7 @@ private/
 __pycache__/
 *.pyc
 .venv/
+
+# Third-party tool binary (21 MB, 17 MB .exe) — kept locally, not committed.
+# A placeholder describes it: research/Tools/ps4-wee-tools-pro-v1.1.5.LOCAL.txt
+research/Tools/ps4-wee-tools-pro-v1.1.5/

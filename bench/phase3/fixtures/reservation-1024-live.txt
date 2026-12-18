@@ -1,0 +1,14 @@
+1073741824
+1073741824
+3617390592
+MemTotal:        7067144 kB
+-1
+0
+-1
+panic=0 clocksource=tsc consoleblank=0 net.ifnames=0 radeon.dpm=0 amdgpu.dpm=0 drm.debug=0 console=ttyS0,115200n8 console=tty0 video=HDMI-A-1:1920x1080@60
+BIOS-e820: [mem 0x0000000100000000-0x000000013fffffff]  device reserved
+Memory: 7055788K/7321636K available (34457K kernel code, 1111K rwdata, 20372K rodata, 1460K init, 668K bss, 260708K reserved, 0K cma-reserved)
+amdgpu 0000:00:01.0: VRAM: 1024M 0x0000000F00000000 - 0x0000000F3FFFFFFF (1024M used)
+amdgpu 0000:00:01.0: [drm] Detected VRAM RAM=1024M, BAR=1024M
+amdgpu 0000:00:01.0:  1024M of VRAM memory ready
+amdgpu 0000:00:01.0:  3449M of GTT memory ready.

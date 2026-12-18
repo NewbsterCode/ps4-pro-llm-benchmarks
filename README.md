@@ -4,6 +4,7 @@ Local LLM inference on a **PS4 Pro running Linux, CPU only**, measured with llam
 
 - **Phase 1 ([v1.0.0](https://github.com/NewbsterCode/ps4-pro-llm-benchmarks/releases/tag/v1.0.0)):** thread scaling, sustained service and an application deadline.
 - **Phase 2 ([v1.1.0](https://github.com/NewbsterCode/ps4-pro-llm-benchmarks/releases/tag/v1.1.0)):** time to first token, and a public extraction benchmark. [Jump to Phase 2](#phase-2-time-to-first-token-and-is-the-bigger-model-worth-the-wait).
+- **Phase 3 ([v1.2.0](https://github.com/NewbsterCode/ps4-pro-llm-benchmarks/releases/tag/v1.2.0)):** boot recovery, service readiness and headless operation. [Jump to Phase 3](#phase-3-from-a-cold-console-to-a-correct-answer).
 
 | What ran | |
 |---|---|
@@ -129,6 +130,27 @@ What to expect:
 - **Monitor logs:** to apply the contamination rule, copy `temps.log` and `busy.log` from the console's run folder into `results/phase2/my-run/monitor/` before summarizing.
 - **Just checking our numbers?** `python3 scripts/phase2_summarize.py results/phase2/2026-11-28-b48f114 --check` recomputes them from the published rows, with no console needed.
 
+## Phase 3: from a cold console to a correct answer
+
+Phase 1 and 2 measured a console that was already running Linux. Phase 3 measures getting there and
+being ready to serve. The console **cannot cold-boot Linux on its own** — a manual launch is always
+required on our unit — so Phase 3 times the automatic sequence from the **manual Linux handoff**
+onward, across three runs recorded with a boot recorder.
+
+Seconds from the handoff, median (min–max), n = 3 successful attempts per run:
+
+| run | graphics reservation | session | SSH login | `llama-server` healthy | warm-up complete | first correct answer |
+|---|---|---|---:|---:|---:|---:|
+| A | 1,024 MiB | KDE desktop | 51.3 (39.9–57.7) | 55.0 (43.6–61.6) | 72.8 (61.1–79.1) | 76.7 (64.9–82.4) |
+| B | 1,024 MiB | headless | 58.5 (51.1–65.5) | 61.6 (54.2–68.9) | 76.5 (69.2–83.8) | 79.1 (71.8–86.5) |
+| C | 256 MiB | headless | 63.8 (57.5–64.9) | 66.8 (60.7–68.1) | 81.7 (75.6–83.0) | 84.3 (78.2–85.6) |
+
+From the handoff the console is reachable over SSH in under a minute and returns its first correct
+model answer in **77–84 seconds**. Headless operation (`multi-user.target`, no display) reaches the
+same serving state as the desktop run, and a 256 MiB graphics reservation still boots and serves
+while freeing the most RAM for the model. See the [Phase 3 protocol](docs/phase3-protocol.md) and
+[Phase 3 results](results/phase3/README.md).
+
 ## More
 
 - [Hardware and software manifest](docs/hardware-software.md): console, kernel, compiler, build flags, model hashes
@@ -138,7 +160,8 @@ What to expect:
 - [Limitations](docs/limitations.md)
 - [Prior work](docs/prior-work.md): PS4 Linux, and other LLM work on the PS4
 - [Phase 2 protocol](docs/phase2-protocol.md), [Phase 2 results](results/phase2/README.md), and the [extraction workload](workloads/inventory-extraction-v1/README.md)
-- [Roadmap](ROADMAP.md): Phase 2 (done in v1.1.0), Phase 3 (boot, readiness, power), Phase 4 (Vulkan GPU offload)
+- [Phase 3 protocol](docs/phase3-protocol.md) and [Phase 3 results](results/phase3/README.md): boot recovery, service readiness, headless operation
+- [Roadmap](ROADMAP.md): Phase 3 (done in v1.2.0), Phase 4 (Vulkan GPU offload)
 - Project page: <https://newbstercode.com/ps4-pro-llm/>
 
 ## Repository layout
@@ -146,12 +169,14 @@ What to expect:
 ```
 bench/                    run-cpu-bench.sh (entry point), summarize.py
 bench/phase2/             Phase 2 harness: run_phase2.py (entry point), build_fixtures.py, p2common.py, textgen.py
+bench/phase3/             Phase 3 boot recorder: boot_recorder.py, summarize_run.py, compare_runs.py, test_identity.py
 scripts/                  verify_results.py, make_figures.py, phase2_summarize.py, phase2_scoring.py
 workloads/                frozen Phase 2 inputs: ttft-prompts-v1/, inventory-extraction-v1/ (cases, answer key, prompt, schema)
 results/headline.json     every Phase 1 headline number, with its conditions and source
 results/historical/       Phase 1: 2026-11-26 baseline measured on the console (text-free request-level data)
 results/validation/       Phase 1: later re-runs of bench/run-cpu-bench.sh, kept separate from the baseline
 results/phase2/           Phase 2: 2026-11-28 measurements (request-level data, monitor logs, server logs, summaries)
+results/phase3/           Phase 3: 2026-12-06 boot/readiness runs A/B/C (scrubbed per-run summaries)
 figures/                  SVG charts generated from results/ by scripts/make_figures.py
 docs/                     methodology, evidence map, case study, limitations, prior work
 ```
