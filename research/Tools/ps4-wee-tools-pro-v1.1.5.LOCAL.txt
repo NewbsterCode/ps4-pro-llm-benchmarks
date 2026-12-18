@@ -1,0 +1,37 @@
+PS4 WEE Tools PRO v1.1.5 — LOCAL ONLY (not committed)
+=====================================================
+
+The tool itself lives beside this file at:
+    research/Tools/ps4-wee-tools-pro-v1.1.5/
+
+That folder is git-ignored on purpose:
+  - it is a third-party binary distribution (~21 MB; ps4-wee-tools-pro.exe is ~17 MB),
+  - it is not ours to redistribute, and
+  - binaries don't belong in this research repo.
+
+This placeholder is the committed representation of it so the repo records that the
+tool is part of the local workflow without carrying the binary.
+
+What it is
+----------
+PS4 WEE Tools (PRO build) is a flash/NOR + syscon analysis utility for PS4 service
+work: it parses and edits a dumped Flash-Main (NOR) image and syscon data — reading
+the SLB2 container and segment map, surfacing per-console identifiers, EAP HDD key
+blobs, and the EMC/EAP regions. Supports Aeolia and Belize southbridges.
+
+Why it matters to us
+--------------------
+It is the intended first consumer of a NOR dump in the Tier 2 work: it recovers the
+plaintext / scene-decryptable southbridge material (EMC/EAP, portability/HDD key
+blobs) that our Belize keys cover, and gives a map we then take into GhidraOrbis /
+the firmware-re pipeline for deeper static analysis.
+
+See research/Tools/RESOURCES.md ("WeeTools PRO" section) for the fuller write-up and
+how it fits the three-tier acquisition model.
+
+Provenance / re-obtain
+-----------------------
+Version: 1.1.5 (PRO). Kept at the path above on this machine. The folder's own
+readme.txt documents usage. Re-download from the WeeTools project if the local copy
+is lost; verify before trusting (untrusted binary — run against copies of dumps, not
+originals).
