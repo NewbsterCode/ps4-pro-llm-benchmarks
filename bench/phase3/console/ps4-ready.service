@@ -7,10 +7,10 @@ After=local-fs.target
 
 [Service]
 Type=simple
-User=abc
-Group=abc
-WorkingDirectory=/home/abc/.ps4-phase3
-ExecStart=/usr/bin/python3 -I /home/abc/.ps4-phase3/ps4_ready_probe.py
+User=ps4
+Group=ps4
+WorkingDirectory=/home/ps4/.ps4-phase3
+ExecStart=/usr/bin/python3 -I /home/ps4/.ps4-phase3/ps4_ready_probe.py
 Restart=no
 
 [Install]
