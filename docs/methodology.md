@@ -55,3 +55,13 @@ BotBrain's code, prompt and chat datasets are private, so parts 4 and the qualit
 ## 5. Phase 2: time to first token and structured extraction
 
 Phase 2 has its own versioned, frozen [protocol](phase2-protocol.md). It covers server arguments, transport, timing boundaries, the three cache conditions, prompt construction, test order, repetition counts, monitoring, and the exclusion and rerun rules. The extraction task and its scoring rules are in [`workloads/inventory-extraction-v1`](../workloads/inventory-extraction-v1/README.md). Results are in [`results/phase2/`](../results/phase2/README.md).
+
+## 6. Phase 3 boot and service readiness
+
+The [protocol](phase3-protocol.md) starts the desktop monotonic timer at manual handoff.
+We report medians and ranges for successful attempts only. A correct retry cannot
+rescue an incorrect first answer. Each metric counts only attempts with a numeric
+observation. The supplementary comparison subtracts the estimated time of the first
+logged kernel message from each answer time before taking the median. Memory comes
+from the first scheduled sample at or after 300 seconds on the console boot clock.
+See the [results and deviations](../results/phase3/README.md).

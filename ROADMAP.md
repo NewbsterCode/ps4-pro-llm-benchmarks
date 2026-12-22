@@ -31,8 +31,8 @@ and [results](results/phase3/README.md).
 
 - **Boot recovery:** the console has no standalone cold-boot path to Linux on our unit — a manual
   launch is always required. Phase 3 times the automatic sequence after that handoff.
-- **Service readiness:** from the handoff, SSH login in under a minute and the first correct model
-  answer in 77–84 s, depending on configuration.
+- **Service readiness:** measured from manual handoff, median SSH login times ranged from
+  51.3 to 63.8 seconds and median times to the first correct answer ranged from 76.7 to 84.3 seconds.
 - **Headless operation:** confirmed on `multi-user.target` with no display attached (Runs B and C);
   the readiness path needs no person after the handoff.
 - **Graphics reservation:** 256 MiB (Run C) still boots and serves, freeing the most RAM for the

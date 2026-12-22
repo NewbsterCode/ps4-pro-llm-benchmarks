@@ -18,6 +18,7 @@ named steps (for the frozen contamination rule) and labels the new rows as rerun
 """
 
 import argparse
+from contextlib import ExitStack
 import json
 import pathlib
 import platform
@@ -128,12 +129,13 @@ class Session:
                     rerun=step["step_id"] in self.rerun, t_utc=utc_now())
 
     def close(self):
-        try:
+        with ExitStack() as cleanup:
+            cleanup.callback(self.rows.close)
+            cleanup.callback(self.events.close)
+            cleanup.callback(self.remote.close)
+            cleanup.callback(self.tunnel.close)
             if self.pid is not None:
                 self.stop_server("cleanup")
-        finally:
-            self.tunnel.close()
-            self.remote.close()
 
 
 def environment(s, extra):

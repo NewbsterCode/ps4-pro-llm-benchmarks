@@ -125,6 +125,20 @@ def attempt_row(d):
     return row
 
 
+def successful_metrics(rows):
+    """Collect each metric even when earlier attempts lack a capture."""
+    ok = [r for r in rows if r["success"]]
+    keys = dict.fromkeys(k for r in ok for k in r
+                         if k.endswith(("_s", "_mib", "_mib_at_memory_point")))
+    agg = {}
+    # JSON booleans are flags, even though bool subclasses int.
+    for k in keys:
+        vals = [r[k] for r in ok if type(r.get(k)) in (int, float)]
+        if vals:
+            agg[k] = {"n": len(vals), "median": round(statistics.median(vals), 2), "min": min(vals), "max": max(vals)}
+    return agg
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw", required=True)
@@ -132,14 +146,9 @@ def main():
     a = ap.parse_args()
     dirs = sorted(pathlib.Path(a.raw).glob(f"run-{a.run}-attempt-*"))
     rows = [attempt_row(d) for d in dirs if (d / "timeline.jsonl").exists()]
-    ok = [r for r in rows if r["success"]]
-    keys = [k for k in rows[0] if k.endswith("_s") or k.endswith("_mib") or k.endswith("_mib_at_memory_point")] if rows else []
-    agg = {}
-    for k in keys:
-        vals = [r[k] for r in ok if isinstance(r.get(k), (int, float))]
-        if vals:
-            agg[k] = {"n": len(vals), "median": round(statistics.median(vals), 2), "min": min(vals), "max": max(vals)}
-    out = {"run": a.run, "attempts": len(rows), "successful": len(ok), "rows": rows,
+    successes = sum(1 for r in rows if r["success"])
+    agg = successful_metrics(rows)
+    out = {"run": a.run, "attempts": len(rows), "successful": successes, "rows": rows,
            "successful_median_range": agg}
     print(json.dumps(out, indent=1, ensure_ascii=False))
 

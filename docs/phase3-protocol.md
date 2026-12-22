@@ -6,10 +6,11 @@ paths) are kept out of this document per the Phase 2 publication convention.
 
 ## What is measured
 
-A boot recorder (`bench/phase3/boot_recorder.py`) runs on a LAN client and records the wall-clock
-instant of each readiness milestone, all relative to a single zero point, **`t0` = the manual
+A boot recorder (`bench/phase3/boot_recorder.py`) runs on a LAN client and times each milestone
+with the desktop monotonic clock (`time.perf_counter_ns()`) relative to **`t0` = the manual
 Linux handoff** — the moment the operator finishes the manual launch and the console is left to
-come up on its own. Every published figure is seconds from `t0`.
+come up on its own. The primary readiness table uses seconds from `t0`.
+The supplementary comparison uses the first recorded kernel message as its timing origin.
 
 Milestones:
 
@@ -37,7 +38,7 @@ graphics carve-out to the minimal reservation. Each run reports three successful
 
 ## System and exclusivity
 
-- Console, kernel and llama.cpp `9c003a9` build as in Phase 1; Qwen2.5-0.5B-Instruct Q4_K_M,
+- Console, kernel and llama.cpp `9c003a9` build as in Phase 1; Qwen2.5-1.5B-Instruct Q4_K_M,
   re-hashed on the console before the run.
 - `llama-server` is started by a `systemd` unit on boot, pinned to 8 threads.
 - Runs are taken with exclusive console access; no competing workload is scheduled during a run.
@@ -50,9 +51,8 @@ Phase 3 times only the automatic sequence after `t0`.
 
 ## Deviations
 
-- Run B recorded 4 attempts, 3 successful; the published Run B figures are the three successes.
-- `vram_total_mib` is absent from some Run B rows; by protocol Run B used the 1,024 MiB
-  reservation (it changed only the boot target from Run A).
+- Run B attempt 1 failed at `tcp22_first_accept` before capture. Attempts 2–4
+  succeeded and recorded `vram_total_mib` of 1,024 each.
 
 ## Scope
 

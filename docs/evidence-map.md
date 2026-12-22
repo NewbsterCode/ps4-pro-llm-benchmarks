@@ -110,3 +110,11 @@ Quality figures (macro F1, escalations) come from the private BotBrain scorecard
 | Exclusions | None. 0 non-benchmark busy snapshots, 0 failures, 0 token-count deviations |
 | Recompute | `python3 scripts/phase2_summarize.py results/phase2/2026-11-28-b48f114 --check`, which CI also runs |
 | Known deviations | Resume-check defect and run order, listed in the protocol's [Deviations](phase2-protocol.md#deviations). No measurement was affected |
+
+## Phase 3 boot recovery and readiness
+
+| Claim | Evidence |
+|---|---|
+| Model and timing | [Recorder](../bench/phase3/boot_recorder.py), [server unit](../bench/phase3/console/ps4-llm.service), [protocol](phase3-protocol.md) |
+| Readiness, memory and failed attempt | [Run A](../results/phase3/run-a/summary-run-A.json), [Run B](../results/phase3/run-b/summary-run-B.json), [Run C](../results/phase3/run-c/summary-run-C.json) |
+| Public verification | Run [`python3 scripts/verify_phase3.py`](../scripts/verify_phase3.py) against the published attempts. Raw host captures remain private. |

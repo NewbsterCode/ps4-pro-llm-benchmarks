@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the two README figures as standalone SVG from the published CSVs.
+"""Draw the README figures as standalone SVG from the published CSVs.
 
 Usage: python3 scripts/make_figures.py   (run from the repository root)
 Writes figures/thread-scaling.svg and figures/format-latency.svg, and, once Phase 2 results exist,
@@ -30,7 +30,7 @@ def text(x, y, s, size=13, fill=INK, anchor="start", weight="400"):
 
 
 def thread_scaling():
-    rows = list(csv.DictReader(open(HIST / "thread-scaling.csv")))
+    rows = list(csv.DictReader(open(HIST / "thread-scaling.csv", encoding="utf-8", newline="")))
     W, H, L, R, T, B = 640, 400, 64, 150, 70, 64
     pw, ph = W - L - R, H - T - B
     xs = [4, 6, 8]
@@ -64,7 +64,7 @@ def thread_scaling():
 
 
 def format_latency():
-    rows = [r for r in csv.DictReader(open(HIST / "format-latency-requests.csv"))
+    rows = [r for r in csv.DictReader(open(HIST / "format-latency-requests.csv", encoding="utf-8", newline=""))
             if r["phase"] == "measure" and r["set"] == "primary"]
     arms = [("A", "Production JSON", "≈28 output tokens"), ("C", "Compact pipe format", "≈10.5 output tokens")]
     W, H, L, R, T, B = 640, 270, 190, 40, 74, 62
