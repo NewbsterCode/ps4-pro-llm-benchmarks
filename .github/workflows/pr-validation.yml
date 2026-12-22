@@ -71,8 +71,8 @@ jobs:
 
       - name: "Phase 3: offline identity checks and published results"
         run: |
-          python3 bench/phase3/test_identity.py
-          python3 scripts/verify_phase3.py
+          python3 -B bench/phase3/test_identity.py
+          python3 -B scripts/verify_phase3.py
 
       - name: Check published data and research for private host details
         run: |
@@ -87,7 +87,7 @@ jobs:
           for root in roots:
               files = [pathlib.Path(root)] if pathlib.Path(root).is_file() else pathlib.Path(root).rglob("*")
               for f in files:
-                  if not f.is_file():
+                  if not f.is_file() or "__pycache__" in f.parts or f.suffix == ".pyc":
                       continue
                   for n, line in enumerate(f.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
                       line = re.sub(r"^\d+\.\d{2}\.\d{3}\.\d{3} ", "", line)
