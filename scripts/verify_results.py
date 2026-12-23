@@ -101,8 +101,8 @@ for arm in "AC":
 
 # 5. optional validation runs
 for d in map(pathlib.Path, sys.argv[1:]):
-    raw = json.loads((d / "llama-bench.json").read_text())
-    summ = json.loads((d / "summary.json").read_text())["results"]
+    raw = json.loads((d / "llama-bench.json").read_text(encoding="utf-8"))
+    summ = json.loads((d / "summary.json").read_text(encoding="utf-8"))["results"]
     for r in raw:
         t = f"pp{r['n_prompt']}" if r["n_gen"] == 0 else f"tg{r['n_gen']}"
         m = [x for x in summ if x["threads"] == r["n_threads"] and x["test"] == t][0]

@@ -2,16 +2,16 @@
 
 ## Scope
 
-- **One console, one session.**
+- **Phase 1 baseline: one console, one session.**
   - Every baseline number comes from a single PS4 Pro on one boot, on 2026-11-26.
   - We did not test other units, other PS4 models or other kernels.
   - Run-to-run variation is only partly measured: 3 repetitions per thread-scaling test, and 2 passes for the format comparison.
-- **CPU only.** The GPU was not used. Other people have run llama.cpp on the PS4 Pro GPU through Vulkan ([prior work](prior-work.md)). We have not yet verified GPU offload on this console; that is Phase 4.
+- **CPU only.** The GPU was not used. Other people have run llama.cpp on the PS4 Pro GPU through Vulkan ([prior work](prior-work.md)). These published CPU measurements do not establish GPU performance.
 - **Two small models.** Only Qwen2.5-0.5B and 1.5B Instruct, both at Q4_K_M. Larger models, other quantizations, other architectures and other llama.cpp versions were not measured.
-- **Thread scaling used one workload:** a 128-token prompt and 64 generated tokens, from an empty context. Throughput at longer contexts, and time to first token at realistic input lengths, are Phase 2.
+- **Thread scaling used one workload:** a 128-token prompt and 64 generated tokens, from an empty context. Phase 2 measured time to first token at several input lengths.
 - **The soak was 30 minutes of sequential requests.** It does not show multi-hour stability, behaviour under concurrent load, memory growth over days, or recovery from crashes and reboots.
-- **No power measurements.** Wall power is planned for Phase 3, if the equipment allows.
-- **Startup is manual.** This console needs Linux launched by hand after every cold boot, so it is not yet a headless, self-recovering server.
+- **No power measurements.** Phases 1–3 did not measure wall power.
+- **Startup is manual.** This console needs Linux launched by hand after every cold boot, even though it can serve headlessly after launch.
 
 ## Measurement boundaries
 
@@ -42,7 +42,7 @@
 
 - **Cold means a new process, not a cold machine.**
   - Every cold observation restarted `llama-server` with the model file already in the OS page cache (recorded with `fincore`).
-  - A first request after a console boot also has to read the model from storage, and that was not measured; it belongs to Phase 3.
+  - A first request after a console boot also has to read the model from storage, which Phase 3 includes in overall readiness without isolating storage latency.
 - **Small samples:**
   - 5 cold and 20 warm observations per model, length and condition. We publish medians and ranges, and no percentiles.
   - The extraction workload has 60 cases. Differences of a few cases between the models are within what chance could produce; see the sign test in the [results](../results/phase2/README.md).
@@ -64,3 +64,10 @@
 - Anything about GPU performance on this console.
 - That the extraction result ranks the two models in general, or for BotBrain's private task.
 - A time to first token after a cold boot of the console.
+
+## Phase 3 limits
+
+One console provided three successful boots per configuration. Run B also had one
+failed attempt. Readiness excludes the manual launch. The first logged kernel message
+is a timing reference, not a measurement of when the kernel began executing.
+Available memory is a snapshot at about 300 seconds of uptime.

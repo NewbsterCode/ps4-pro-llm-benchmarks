@@ -13,10 +13,10 @@ attached.
 | | |
 |---|---|
 | Runs | Three runs, recorded with the boot recorder (`bench/phase3/`). Each run is 3 successful timed attempts. |
-| System | The Phase 1 console, kernel and llama.cpp `9c003a9` build; Qwen2.5-0.5B-Instruct Q4_K_M, re-hashed on the console before the run. |
+| System | The Phase 1 console, kernel and llama.cpp `9c003a9` build; Qwen2.5-1.5B-Instruct Q4_K_M, re-hashed on the console before the run. |
 | Server | `llama-server` pinned to 8 threads, started by a `systemd` unit on boot. |
 | Client | A desktop on the LAN through an `ssh -L` tunnel, issuing one inventory-extraction request and checking the answer against the key. |
-| Baseline | All times below are seconds **from the manual Linux handoff** (recorder `t0`), the moment the operator finishes the manual launch. |
+| Baseline | Service readiness times are seconds **from the manual Linux handoff** (recorder `t0`), the moment the operator finishes the manual launch. |
 
 ## Boot recovery
 
@@ -35,8 +35,7 @@ Seconds from the manual Linux handoff, median (min–max), n = 3 successful atte
 | B | 1,024 MiB | headless (`multi-user.target`) | 58.5 (51.1–65.5) | 61.6 (54.2–68.9) | 76.5 (69.2–83.8) | 79.1 (71.8–86.5) |
 | C | 256 MiB | headless (`multi-user.target`) | 63.8 (57.5–64.9) | 66.8 (60.7–68.1) | 81.7 (75.6–83.0) | 84.3 (78.2–85.6) |
 
-From the handoff, the console is reachable over SSH in under a minute and returns its first
-correct model answer in **77–84 seconds**, depending on configuration.
+Median time to the first correct answer ranged from 76.7 to 84.3 seconds.
 
 ## Headless operation
 
@@ -46,17 +45,29 @@ passed 3 of 4 attempts (see Deviations); Run C passed 3 of 3.
 
 ## Graphics reservation
 
-Run C lowers the graphics carve-out from 1,024 MiB to **256 MiB** and still boots and serves
-correctly, leaving the most system RAM for the model. The lower reservation costs a few seconds
-of readiness (compare Run C to Run B, same headless configuration), a worthwhile trade for the
-extra memory. 256 MiB is the frozen minimal reservation.
+Median available memory at 300 seconds of console uptime and median time from the
+first recorded kernel message to the first correct answer:
 
-## Deviations
+| run | MemAvailable (MiB) | First correct answer from kernel message (s) |
+|---|---:|---:|
+| A | 5,696.3 | 51.01 |
+| B | 6,288.7 | 45.24 |
+| C | 7,044.7 | 45.05 |
 
-- **Run B, attempt 3 of 4 failed** before reaching the serving state; the three reported Run B
-  attempts are the successes. The failure is recorded in the run data.
-- `vram_total_mib` is not recorded in every Run B row; Run B used the 1,024 MiB reservation by
-  protocol (it changed only the boot target from Run A).
+Run C had **1,348.4 MiB more available memory** than Run A. Comparing the two headless
+runs, C took longer from manual handoff but had a similar median after the first
+kernel message. Three successful boots per run cannot establish a causal timing effect.
+
+## Deviations and corrections
+
+- **Run B, attempt 1 of 4 failed** at `tcp22_first_accept`. Attempts 2–4 succeeded
+  and each recorded 1,024 MiB of VRAM. Only the failed attempt lacks that measurement.
+- Earlier documentation identified the wrong model and failed attempt. The recorder
+  and service configuration specify Qwen2.5-1.5B-Instruct Q4_K_M.
+- The original summarizer used the first attempt to select metrics. Restoring the
+  16 missing Run B aggregates leaves all attempt rows and previous statistics intact.
+  Run `python3 scripts/verify_phase3.py` from the repository root to check the
+  aggregates and both tables against the published attempts.
 
 ## Files
 

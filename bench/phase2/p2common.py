@@ -366,6 +366,15 @@ class Rows:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.f = open(self.path, "a", encoding="utf-8", newline="\n")
 
+    def close(self):
+        self.f.close()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self.close()
+
     def write(self, row):
         self.f.write(json.dumps(row, ensure_ascii=False) + "\n")
         self.f.flush()

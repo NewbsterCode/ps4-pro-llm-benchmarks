@@ -13,8 +13,8 @@ import sys
 
 
 def main(d: pathlib.Path) -> None:
-    rows = json.loads((d / "llama-bench.json").read_text())
-    env = json.loads((d / "environment.json").read_text()) if (d / "environment.json").exists() else {}
+    rows = json.loads((d / "llama-bench.json").read_text(encoding="utf-8"))
+    env = json.loads((d / "environment.json").read_text(encoding="utf-8")) if (d / "environment.json").exists() else {}
     out = []
     for r in rows:
         test = f"pp{r['n_prompt']}" if r["n_gen"] == 0 else f"tg{r['n_gen']}"
@@ -37,7 +37,7 @@ def main(d: pathlib.Path) -> None:
 
     temps = []
     if (d / "temps.log").exists():
-        for line in (d / "temps.log").read_text().split("\n"):
+        for line in (d / "temps.log").read_text(encoding="utf-8").split("\n"):
             parts = line.split()
             if len(parts) == 3 and parts[1] != "NA":
                 temps.append((float(parts[1]) / 1000, int(parts[2])))

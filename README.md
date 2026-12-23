@@ -145,10 +145,23 @@ Seconds from the handoff, median (min–max), n = 3 successful attempts per run:
 | B | 1,024 MiB | headless | 58.5 (51.1–65.5) | 61.6 (54.2–68.9) | 76.5 (69.2–83.8) | 79.1 (71.8–86.5) |
 | C | 256 MiB | headless | 63.8 (57.5–64.9) | 66.8 (60.7–68.1) | 81.7 (75.6–83.0) | 84.3 (78.2–85.6) |
 
-From the handoff the console is reachable over SSH in under a minute and returns its first correct
-model answer in **77–84 seconds**. Headless operation (`multi-user.target`, no display) reaches the
-same serving state as the desktop run, and a 256 MiB graphics reservation still boots and serves
-while freeing the most RAM for the model. See the [Phase 3 protocol](docs/phase3-protocol.md) and
+Median SSH login times ranged from 51.3 to 63.8 seconds. Both headless configurations
+served correct answers. Run B failed once before SSH was available.
+
+Median available memory at 300 seconds of console uptime and median time from the
+first recorded kernel message to the first correct answer:
+
+| run | MemAvailable (MiB) | First correct answer from kernel message (s) |
+|---|---:|---:|
+| A | 5,696.3 | 51.01 |
+| B | 6,288.7 | 45.24 |
+| C | 7,044.7 | 45.05 |
+
+Run C had **1,348.4 MiB more available memory** than Run A. Comparing the two headless
+runs, C took longer from manual handoff but had a similar median after the first
+kernel message. Three successful boots per run cannot establish a causal timing effect.
+
+See the [Phase 3 protocol](docs/phase3-protocol.md) and
 [Phase 3 results](results/phase3/README.md).
 
 ## More

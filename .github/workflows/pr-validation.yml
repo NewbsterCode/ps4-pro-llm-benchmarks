@@ -69,7 +69,12 @@ jobs:
           sys.exit(1 if bad else 0)
           PY
 
-      - name: "Phase 2: no private host details in published data"
+      - name: "Phase 3: offline identity checks and published results"
+        run: |
+          python3 -B bench/phase3/test_identity.py
+          python3 -B scripts/verify_phase3.py
+
+      - name: Check published data and research for private host details
         run: |
           python3 - <<'PY'
           import pathlib, re, sys
@@ -77,12 +82,12 @@ jobs:
           # loopback/wildcard. llama-server log lines start with an elapsed-time stamp like 0.00.002.225,
           # which is skipped.
           pat = re.compile(r"/home/[a-z]|[A-Za-z]:\\\\?Users|\b[a-z_][a-z0-9_-]*@[a-z0-9.-]+:|(?<![\d.])(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})(?![\d.])")
-          roots = ["results/phase2", "workloads", "bench/phase2", "docs/phase2-protocol.md"]
+          roots = ["results/phase2", "workloads", "bench/phase2", "docs/phase2-protocol.md", "results/phase3", "docs/phase3-protocol.md", "research"]
           bad = []
           for root in roots:
               files = [pathlib.Path(root)] if pathlib.Path(root).is_file() else pathlib.Path(root).rglob("*")
               for f in files:
-                  if not f.is_file():
+                  if not f.is_file() or "__pycache__" in f.parts or f.suffix == ".pyc":
                       continue
                   for n, line in enumerate(f.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
                       line = re.sub(r"^\d+\.\d{2}\.\d{3}\.\d{3} ", "", line)
@@ -91,7 +96,7 @@ jobs:
                               octets = [int(g) for g in m.groups()]
                               if max(octets) > 255 or m.group(0) in ("127.0.0.1", "0.0.0.0"):
                                   continue
-                          bad.append(f"{f}:{n}: {m.group(0)}")
+                          bad.append(f"{f}:{n}: possible private host detail")
           print("\n".join(bad[:20]) or "no private host details")
           sys.exit(1 if bad else 0)
           PY
